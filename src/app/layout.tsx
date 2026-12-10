@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Roboto } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -21,6 +21,11 @@ export const metadata: Metadata = {
   title: { default: "One Tribe Bologna | Ultimate Frisbee", template: "%s | One Tribe" },
   description: "One Tribe Bologna Ultimate Frisbee: squadre, corsi e comunità sportiva.",
 };
+
+export const viewport: Viewport = {
+  themeColor: "#0d1410",
+  viewportFit: "cover",
+}
 
 export default function RootLayout({
   children,
