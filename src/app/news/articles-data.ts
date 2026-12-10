@@ -12,7 +12,7 @@ export interface Article {
   tags?: string[]
 }
 
-export const defaultArticles: Article[] = [
+const articles: Article[] = [
   {
     id: "open-day",
     title: "Open Day Settembre 2026: vieni a provare l'Ultimate Frisbee!",
@@ -107,9 +107,13 @@ Instagram: https://www.instagram.com/p/DZnZCNYDdEU/?igsh=MWhhMzdja2tvMnp0cw==`,
   },
 ]
 
-export const mergeStoredArticles = (storedArticles: Article[]) => {
-  const defaultIds = new Set(defaultArticles.map((article) => article.id))
-  const customArticles = storedArticles.filter((article) => !defaultIds.has(article.id))
+const MONTHS = ["gennaio", "febbraio", "marzo", "aprile", "maggio", "giugno", "luglio", "agosto", "settembre", "ottobre", "novembre", "dicembre"]
 
-  return [...defaultArticles, ...customArticles]
+// "31 Agosto 2026" -> timestamp
+const toTime = (d: string) => {
+  const [day, month, year] = d.split(" ")
+  return new Date(+year, MONTHS.indexOf(month.toLowerCase()), +day).getTime()
 }
+
+// newest first: news list and prev/next navigation rely on this order
+export const defaultArticles: Article[] = [...articles].sort((a, b) => toTime(b.date) - toTime(a.date))

@@ -1,20 +1,24 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Montserrat } from "next/font/google";
+import { Anton, Roboto } from "next/font/google";
 import "./globals.css";
+import { ThemeProvider } from "@/components/theme-provider";
+import { SmoothScroll } from "@/components/smooth-scroll";
+import { ScrollReveal } from "@/components/scroll-reveal";
 
-const bebasNeue = Bebas_Neue({
-  variable: "--font-bebas",
+const anton = Anton({
+  variable: "--font-anton",
   weight: "400",
   subsets: ["latin"],
 });
 
-const montserrat = Montserrat({
-  variable: "--font-montserrat",
+const roboto = Roboto({
+  variable: "--font-roboto",
+  weight: ["300", "400", "500", "700", "900"],
   subsets: ["latin"],
 });
 
 export const metadata: Metadata = {
-  title: "One Tribe",
+  title: { default: "One Tribe Bologna | Ultimate Frisbee", template: "%s | One Tribe" },
   description: "One Tribe Bologna Ultimate Frisbee: squadre, corsi e comunità sportiva.",
 };
 
@@ -26,10 +30,13 @@ export default function RootLayout({
   return (
     <html lang="it">
       <body
-        className={`${bebasNeue.variable} ${montserrat.variable} antialiased`}
+        className={`${anton.variable} ${roboto.variable} antialiased`}
       >
-        <div className="noise-overlay" />
-        {children}
+        <ThemeProvider>
+          <div className="noise-overlay" />
+          <SmoothScroll>{children}</SmoothScroll>
+          <ScrollReveal />
+        </ThemeProvider>
       </body>
     </html>
   );

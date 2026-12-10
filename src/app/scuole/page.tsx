@@ -1,109 +1,87 @@
 "use client"
 
-import React, { useState } from "react"
-import { motion } from "motion/react"
-import { 
-  BookOpen, 
-  Heart, 
-  Users, 
-  Calendar, 
-  Send, 
-  CheckCircle,
-  GraduationCap,
-  Award
-} from "lucide-react"
+import { useState } from "react"
+import { Send } from "lucide-react"
 
 import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
+import { PageHeader } from "@/components/page-header"
 import { SiteFooter } from "@/components/site-footer"
-import OneTribeLogo from "@/app/svg/one-tribe-logo"
+import { fieldClass, labelClass } from "@/components/form-styles"
+
+const FORM_TO = "segreteria@bugasd.it"
+
+const roles: Record<string, string> = {
+  docente: "Docente Scienze Motorie",
+  dirigente: "Dirigente Scolastico",
+  genitore: "Rappresentante Genitori / Studenti",
+  altro: "Altro",
+}
 
 export default function Scuole() {
-  const [formSubmitted, setFormSubmitted] = useState<boolean>(false)
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    school: "",
-    role: "docente",
-    message: ""
-  })
+  const [sent, setSent] = useState(false)
 
-  const navLinks = [
-    { href: "/squadre", label: "Squadre" },
-    { href: "/ultimate", label: "Ultimate" },
-    { href: "/scuole", label: "Scuole", active: true },
-    { href: "/news", label: "News" },
-    { href: "/contatti", label: "Contatti" },
-    { href: "/soci", label: "Soci" },
-  ]
 
   const collaboratingSchools = [
     "Liceo Scientifico A. B. Sabin (Bologna)",
     "Liceo Classico L. Galvani (Bologna)",
     "Istituto di Istruzione Superiore Belluzzi-Fioravanti (Bologna)",
     "Liceo Scientifico N. Copernico (Bologna)",
-    "Scuola Media Statale Salvo D&apos;Acquisto (Bologna)",
+    "Scuola Media Statale Salvo D'Acquisto (Bologna)",
     "Istituto Comprensivo di Casalecchio di Reno",
-    "Istituto Comprensivo di Anzola dell&apos;Emilia",
+    "Istituto Comprensivo di Anzola dell'Emilia",
     "Liceo Scientifico E. Fermi (Bologna)"
   ]
 
   const tournaments = [
     {
       title: "Torneo delle Scuole di Bologna - Ultimate Camp",
-      date: "Maggio 2026",
+      date: "Maggio",
       desc: "L'evento culmine dell'anno scolastico, in cui oltre 500 studenti delle scuole medie e superiori si sfidano sui campi del Centro Barca per aggiudicarsi il titolo cittadino e il prestigioso Premio Spirit of the Game."
     },
     {
       title: "Campionati Studenteschi Regionali",
-      date: "Aprile 2026",
+      date: "Aprile",
       desc: "Torneo ufficiale in collaborazione con l'Ufficio Scolastico Regionale, valido per la qualificazione alle fasi nazionali dei campionati studenteschi di Flying Disc."
     }
   ]
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // Il sito non ha un backend: la richiesta parte dal client di posta dell'utente.
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
-    // Mock submit logic
-    setFormSubmitted(true)
+    const f = new FormData(e.currentTarget)
+    const body = [
+      `Nome e cognome: ${f.get("name")}`,
+      `E-mail: ${f.get("email")}`,
+      `Istituto: ${f.get("school")}`,
+      `Ruolo: ${roles[String(f.get("role"))] ?? f.get("role")}`,
+      "",
+      f.get("message"),
+    ].join("\n")
+    window.location.href = `mailto:${FORM_TO}?subject=${encodeURIComponent("Progetto scuole One Tribe")}&body=${encodeURIComponent(body)}`
+    setSent(true)
   }
 
   return (
     <div className="min-h-screen bg-brand-navy text-foreground font-sans overflow-x-hidden relative">
-      <Navbar01 
-        logo={<OneTribeLogo className="py-2 h-10 cursor-pointer" onClick={() => window.location.href = "/"} />}
-        navigationLinks={navLinks}
-        signInText="Accedi a Golee"
-        ctaText="Entra nel club"
-        onSignInClick={() => window.open("https://app.golee.it", "_blank")}
-        onCtaClick={() => window.location.href = "/contatti"}
+      <Navbar01 />
+
+      <main>
+
+      <PageHeader
+        title="Progetto"
+        accent="scuole"
+        description="Portiamo l'Ultimate Frisbee nelle scuole di Bologna, con lezioni e tornei."
+        image="/images/onetribe-5.jpg"
       />
 
-      <section className="relative overflow-hidden border-b border-white/[0.08] bg-[#18203A] bg-logo-pattern px-4 pb-20 pt-32 md:px-8 md:pt-36">
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_78%_18%,rgba(141,179,229,0.13),transparent_48%),linear-gradient(180deg,rgba(17,23,44,0.12),rgba(17,23,44,0.72))] pointer-events-none" />
-        <div className="relative z-10 mx-auto max-w-7xl">
-          <div className="max-w-3xl space-y-5">
-          <div className="flex w-max items-center gap-2 rounded-sm border border-white/10 bg-white/[0.045] px-3 py-1 font-montserrat text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue">
-            <GraduationCap className="w-4 h-4" />
-            Ultimate nelle scuole
-          </div>
-          <h1 className="font-bebas text-6xl md:text-8xl text-white uppercase italic tracking-tighter transform -skew-x-12 leading-none">
-            Progetto <span className="text-brand-red">scuole</span>
-          </h1>
-          <p className="max-w-2xl font-sans text-base leading-relaxed text-muted-foreground md:text-lg">
-            Portiamo l&apos;Ultimate Frisbee negli istituti di Bologna con moduli didattici, tornei e una cultura del fair play concreta.
-          </p>
-          </div>
-        </div>
-      </section>
-
       {/* Intro Description & Mission */}
-      <section className="py-16 px-4 md:px-8 max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12">
+      <section className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 py-16 md:px-8 md:py-24 lg:grid-cols-12">
         
         {/* Left Column: Description */}
         <div className="lg:col-span-7 space-y-6">
-          <h2 className="font-bebas text-4xl md:text-5xl text-white uppercase italic tracking-tight transform -skew-x-6">
-            DI COSA SI TRATTA
+          <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">
+            Di cosa si tratta
           </h2>
-          <div className="w-12 h-1 bg-brand-red transform -skew-x-12" />
           <div className="font-sans text-muted-foreground space-y-4 text-base leading-relaxed">
             <p>
               BUG ASD promuove attivamente la disciplina dell&apos;Ultimate Frisbee all&apos;interno delle scuole secondarie di primo e secondo grado del territorio bolognese. Attraverso moduli didattici tenuti dai nostri tecnici qualificati, offriamo agli studenti l&apos;opportunità di conoscere uno sport dinamico, divertente ed altamente educativo.
@@ -118,43 +96,34 @@ export default function Scuole() {
         </div>
 
         {/* Right Column: Mission & Values */}
-        <div className="lg:col-span-5 p-6 glass-card rounded-xl space-y-6 relative z-10">
-          <h3 className="font-montserrat font-bold text-white text-sm uppercase tracking-wider flex items-center gap-2">
-            <BookOpen className="w-5 h-5 text-brand-blue" /> I Nostri Pilastri Educativi
+        <div className="space-y-6 rounded-sm border border-white/[0.08] bg-[#151C34] p-6 lg:col-span-5">
+          <h3 className="font-sans text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue">
+            I nostri pilastri educativi
           </h3>
           
-          <div className="space-y-4">
-            <div className="flex gap-3">
-              <div className="w-8 h-8 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue shrink-0">
-                <Heart className="w-4 h-4" />
-              </div>
+          <div className="space-y-6 divide-y divide-white/[0.08] [&>div:not(:first-child)]:pt-6">
+            <div>
               <div>
-                <h4 className="font-montserrat font-bold text-white text-xs uppercase tracking-wide">Spirit of the Game</h4>
-                <p className="font-sans text-[11px] text-muted-foreground mt-1 leading-relaxed">
+                <h4 className="font-display text-2xl uppercase italic leading-none tracking-tight text-white">Spirit of the Game</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   L&apos;Ultimate si basa sull&apos;assenza dell&apos;arbitro: i giocatori stessi risolvono le infrazioni in campo nel massimo fair play. Questo educa all&apos;onestà e all&apos;autoregolazione.
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-3">
-              <div className="w-8 h-8 rounded-full bg-brand-red/10 flex items-center justify-center text-brand-red shrink-0">
-                <Users className="w-4 h-4" />
-              </div>
+            <div>
               <div>
-                <h4 className="font-montserrat font-bold text-white text-xs uppercase tracking-wide">Inclusione e Genere</h4>
-                <p className="font-sans text-[11px] text-muted-foreground mt-1 leading-relaxed">
+                <h4 className="font-display text-2xl uppercase italic leading-none tracking-tight text-white">Inclusione e Genere</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   La formula mista (Co-Ed) e l&apos;assenza di contatto fisico riducono le barriere motorie e relazionali, permettendo a tutti i ragazzi e ragazze di competere su base paritaria.
                 </p>
               </div>
             </div>
 
-            <div className="flex gap-3">
-              <div className="w-8 h-8 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue shrink-0">
-                <Award className="w-4 h-4" />
-              </div>
+            <div>
               <div>
-                <h4 className="font-montserrat font-bold text-white text-xs uppercase tracking-wide">Risoluzione dei Conflitti</h4>
-                <p className="font-sans text-[11px] text-muted-foreground mt-1 leading-relaxed">
+                <h4 className="font-display text-2xl uppercase italic leading-none tracking-tight text-white">Risoluzione dei Conflitti</h4>
+                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                   Il processo di discussione e conciliazione diretta in campo stimola l&apos;autonomia comunicativa e la negoziazione pacifica dei conflitti.
                 </p>
               </div>
@@ -164,165 +133,87 @@ export default function Scuole() {
 
       </section>
 
-      {/* Collaborating Schools & Tournaments */}
-      <section className="relative py-20 bg-[#1E2543] bg-logo-pattern border-y border-white/5 px-4 md:px-8">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 relative z-10">
-          
-          {/* Schools list */}
-          <div className="space-y-6">
-            <h3 className="font-bebas text-3xl text-white uppercase italic tracking-tight flex items-center gap-2">
-              <GraduationCap className="w-5 h-5 text-brand-blue" /> Scuole in Collaborazione
-            </h3>
-            <div className="w-12 h-1 bg-brand-blue transform -skew-x-12" />
-            
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {collaboratingSchools.map((school, idx) => (
-                <div key={idx} className="p-4 glass-card transition-expo hover:scale-[1.03] rounded-xl flex items-center gap-2.5 shadow-md">
-                  <CheckCircle className="w-4 h-4 text-brand-blue shrink-0" />
-                  <span className="font-montserrat text-xs text-white font-medium leading-tight">{school}</span>
-                </div>
+      {/* Tornei e scuole */}
+      <section className="border-y border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-24">
+        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">Tornei scolastici</h2>
+            <ul className="mt-10 divide-y divide-white/[0.08] border-y border-white/[0.08]">
+              {tournaments.map((t) => (
+                <li key={t.title} className="py-8">
+                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-brand-blue">{t.date}</p>
+                  <h3 className="mt-3 font-display text-3xl uppercase italic leading-none tracking-tight text-white md:text-4xl">{t.title}</h3>
+                  <p className="mt-4 max-w-2xl text-base leading-relaxed text-white/70">{t.desc}</p>
+                </li>
               ))}
-            </div>
+            </ul>
           </div>
 
-          {/* Scheduled Tournaments */}
-          <div className="space-y-6">
-            <h3 className="font-bebas text-3xl text-white uppercase italic tracking-tight flex items-center gap-2">
-              <Award className="w-5 h-5 text-brand-red" /> Tornei Scolastici Previsti
-            </h3>
-            <div className="w-12 h-1 bg-brand-red transform -skew-x-12" />
-
-            <div className="space-y-4">
-              {tournaments.map((tournament, idx) => (
-                <div key={idx} className="p-6 glass-card transition-expo hover:scale-[1.02] rounded-xl space-y-2 shadow-md">
-                  <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-                    <h4 className="font-montserrat font-bold text-white text-sm uppercase tracking-wide">
-                      {tournament.title}
-                    </h4>
-                    <span className="flex items-center gap-1.5 px-3 py-1 rounded bg-brand-red/10 border border-brand-red/30 text-brand-red text-[10px] font-bold uppercase tracking-wider font-montserrat">
-                      <Calendar className="w-3.5 h-3.5" />
-                      {tournament.date}
-                    </span>
-                  </div>
-                  <p className="font-sans text-xs text-muted-foreground leading-relaxed pt-2 border-t border-white/5">
-                    {tournament.desc}
-                  </p>
-                </div>
+          <div className="lg:col-span-5">
+            <h2 className="font-display text-4xl uppercase italic leading-none tracking-tight text-white md:text-5xl">Scuole in collaborazione</h2>
+            <ul className="mt-10 border-t border-white/[0.08]">
+              {collaboratingSchools.map((school) => (
+                <li key={school} className="border-b border-white/[0.08] py-3 text-sm text-white/80">{school}</li>
               ))}
-            </div>
+            </ul>
           </div>
-
         </div>
       </section>
 
       {/* Contact Form for PE Teachers */}
-      <section className="py-24 px-4 md:px-8 max-w-3xl mx-auto">
-        <div className="space-y-8 glass-card rounded-2xl p-8 shadow-2xl relative overflow-hidden">
-          
-          {/* Accent decoration */}
-          <div className="absolute top-0 right-0 w-32 h-32 bg-brand-blue/5 rounded-full blur-3xl pointer-events-none" />
-          
-          <div className="text-center space-y-3">
-            <h3 className="font-bebas text-4xl text-white uppercase italic">Attiva un Progetto nella tua Scuola</h3>
-            <p className="font-montserrat text-xs text-brand-blue uppercase tracking-widest">
-              Sei un docente o un dirigente scolastico? Compila il form per essere ricontattato.
-            </p>
-            <div className="w-12 h-1 bg-brand-red mx-auto mt-4 transform -skew-x-12" />
+      <section className="mx-auto max-w-4xl px-4 py-16 md:px-8 md:py-24">
+        <form onSubmit={onSubmit} className="rounded-sm border border-white/[0.08] bg-[#151C34] p-6 md:p-10">
+          <h2 className="font-display text-4xl uppercase italic leading-none tracking-tight text-white md:text-5xl">
+            Attiva un progetto nella tua scuola
+          </h2>
+          <p className="mt-3 text-sm text-white/60">Sei un docente o un dirigente? Il messaggio arriva a {FORM_TO}.</p>
+
+          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div>
+              <label htmlFor="name" className={labelClass}>Nome e cognome</label>
+              <input id="name" name="name" required autoComplete="name" className={fieldClass} />
+            </div>
+            <div>
+              <label htmlFor="email" className={labelClass}>E-mail</label>
+              <input id="email" name="email" type="email" required autoComplete="email" className={fieldClass} />
+            </div>
+            <div>
+              <label htmlFor="school" className={labelClass}>Istituto</label>
+              <input id="school" name="school" required autoComplete="organization" className={fieldClass} />
+            </div>
+            <div>
+              <label htmlFor="role" className={labelClass}>Ruolo</label>
+              <select id="role" name="role" defaultValue="docente" className={fieldClass}>
+                {Object.entries(roles).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
+              </select>
+            </div>
+            <div className="md:col-span-2">
+              <label htmlFor="message" className={labelClass}>Messaggio</label>
+              <textarea id="message" name="message" required rows={6} className={`${fieldClass} resize-y`} />
+            </div>
           </div>
 
-          {formSubmitted ? (
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              animate={{ opacity: 1, scale: 1 }}
-              className="p-8 bg-brand-navy border border-brand-blue/30 rounded-xl text-center space-y-4"
+          <div className="mt-8 flex flex-wrap items-center gap-4">
+            <button
+              type="submit"
+              className="group inline-flex cursor-pointer items-center gap-2 rounded-sm bg-brand-red px-8 py-3 font-display text-xl italic uppercase tracking-wide text-white transition-colors duration-200 hover:bg-[#B23347] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/80"
             >
-              <CheckCircle className="w-12 h-12 text-brand-blue mx-auto animate-bounce" />
-              <h4 className="font-bebas text-2xl text-white uppercase italic">Messaggio Inviato!</h4>
-              <p className="font-sans text-xs text-muted-foreground leading-relaxed">
-                Grazie per averci contattato. La nostra segreteria didattica esaminerà la richiesta e ti ricontatterà via e-mail entro 48 ore lavorative.
+              Invia
+              <Send className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
+            </button>
+            {sent && (
+              <p role="status" className="text-sm text-white/70">
+                Si apre il tuo programma di posta. Non si apre? Scrivi a{" "}
+                <a href={`mailto:${FORM_TO}`} className="text-brand-blue underline underline-offset-4">{FORM_TO}</a>.
               </p>
-            </motion.div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5 font-montserrat text-xs">
-              
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-muted-foreground uppercase tracking-wider font-bold block">Nome e Cognome</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.name}
-                    onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    placeholder="Mario Rossi"
-                    className="w-full px-4 py-3 bg-brand-navy border border-white/5 text-white focus:outline-none focus:border-brand-blue rounded-lg text-xs"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-muted-foreground uppercase tracking-wider font-bold block">E-mail di Contatto</label>
-                  <input
-                    type="email"
-                    required
-                    value={formData.email}
-                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                    placeholder="mario.rossi@scuola.it"
-                    className="w-full px-4 py-3 bg-brand-navy border border-white/5 text-white focus:outline-none focus:border-brand-blue rounded-lg text-xs"
-                  />
-                </div>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="space-y-2">
-                  <label className="text-muted-foreground uppercase tracking-wider font-bold block">Istituto Scolastico</label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.school}
-                    onChange={(e) => setFormData({ ...formData, school: e.target.value })}
-                    placeholder="Liceo Sabin"
-                    className="w-full px-4 py-3 bg-brand-navy border border-white/5 text-white focus:outline-none focus:border-brand-blue rounded-lg text-xs"
-                  />
-                </div>
-                <div className="space-y-2">
-                  <label className="text-muted-foreground uppercase tracking-wider font-bold block">Ruolo</label>
-                  <select
-                    value={formData.role}
-                    onChange={(e) => setFormData({ ...formData, role: e.target.value })}
-                    className="w-full px-4 py-3 bg-brand-navy border border-white/5 text-white focus:outline-none focus:border-brand-blue rounded-lg text-xs"
-                  >
-                    <option value="docente">Docente Scienze Motorie</option>
-                    <option value="dirigente">Dirigente Scolastico</option>
-                    <option value="genitore">Rappresentante Genitori / Studenti</option>
-                    <option value="altro">Altro</option>
-                  </select>
-                </div>
-              </div>
-
-              <div className="space-y-2">
-                <label className="text-muted-foreground uppercase tracking-wider font-bold block">Messaggio o Dettagli Richiesta</label>
-                <textarea
-                  required
-                  rows={4}
-                  value={formData.message}
-                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  placeholder="Descrivi brevemente il progetto di cui necessiti o chiedi informazioni..."
-                  className="w-full px-4 py-3 bg-brand-navy border border-white/5 text-white focus:outline-none focus:border-brand-blue rounded-lg text-xs resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full py-4 bg-brand-red text-white font-bold uppercase tracking-wider text-xs transform -skew-x-6 hover:scale-[1.01] duration-300 flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-brand-red/20"
-              >
-                Invia Richiesta
-                <Send className="w-4 h-4" />
-              </button>
-
-            </form>
-          )}
-
-        </div>
+            )}
+          </div>
+        </form>
       </section>
 
+      </main>
       <SiteFooter />
 
     </div>

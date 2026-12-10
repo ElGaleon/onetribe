@@ -1,56 +1,82 @@
-"use client"
-
 import Link from "next/link"
-import { FileText, Heart, Mail, MapPin } from "lucide-react"
+import { FileText, Mail, MapPin } from "lucide-react"
 
 import OneTribeLogo from "@/app/svg/one-tribe-logo"
 
+const sections = [
+  { href: "/squadre", label: "Squadre" },
+  { href: "/ultimate", label: "Ultimate" },
+  { href: "/scuole", label: "Scuole" },
+  { href: "/news", label: "News" },
+  { href: "/contatti", label: "Contatti" },
+]
+
+const headingClass =
+  "font-display text-xl uppercase italic tracking-wide text-white"
+const linkClass = "inline-flex min-h-11 items-center duration-200 hover:text-brand-blue md:min-h-0 md:py-1"
+
 export function SiteFooter() {
   return (
-    <footer className="bg-brand-navy border-t border-white/5 py-16 px-4 select-none">
-      <div className="max-w-7xl mx-auto space-y-12">
-        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
-          <div className="md:col-span-5 space-y-4">
-            <div className="flex items-center">
-              <OneTribeLogo className="h-16 w-16" />
-            </div>
-          </div>
-
-          <div className="md:col-span-4 space-y-3 font-sans text-xs text-muted-foreground">
-            <h5 className="font-montserrat font-bold text-white uppercase tracking-wider text-xs">BUG ASD</h5>
-            <p className="flex items-center gap-2">
-              <MapPin className="w-4 h-4 text-brand-blue" />
-              Via Rumpianesi n. 77 Anzola dell&apos;Emilia (BO) 40011
-            </p>
-            <p className="flex items-center gap-2">
-              <FileText className="w-4 h-4 text-brand-red" />
-              CF / P.IVA 04140151202
-            </p>
-            <p className="flex items-center gap-2">
-              <Mail className="w-4 h-4 text-brand-blue" />
-              PEC: <a href="mailto:bug.asd@pec.it" className="hover:text-white underline">bug.asd@pec.it</a>
+    <footer className="relative border-t border-white/5 bg-[#192039] px-4 pb-8 pt-16 md:px-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+          <div className="space-y-5 md:col-span-4">
+            <OneTribeLogo className="h-16 w-16" />
+            <p className="max-w-xs font-sans text-sm leading-relaxed text-muted-foreground">
+              One Tribe Bologna Ultimate Frisbee: squadre, corsi e una comunità sportiva.
             </p>
           </div>
 
-          <div className="md:col-span-3 space-y-3 font-montserrat text-xs text-muted-foreground uppercase tracking-wider">
-            <h5 className="font-montserrat font-bold text-white uppercase tracking-wider text-xs">Documenti</h5>
-            <p><Link href="/privacy-policy" className="hover:text-brand-blue duration-200">Privacy & Cookie Policy</Link></p>
-            <p><Link href="/gestione-cookie" className="hover:text-brand-blue duration-200">Gestione Cookie</Link></p>
+          <nav aria-label="Sezioni del sito" className="space-y-4 md:col-span-2">
+            <h2 className={headingClass}>Sito</h2>
+            <ul className="space-y-0 font-sans md:space-y-2 text-sm text-muted-foreground">
+              {sections.map(({ href, label }) => (
+                <li key={href}>
+                  <Link href={href} className={linkClass}>{label}</Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="space-y-4 md:col-span-3">
+            <h2 className={headingClass}>BUG ASD</h2>
+            <address className="space-y-3 font-sans text-sm not-italic text-muted-foreground">
+              <p className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden />
+                Via Rumpianesi n. 77, 40011 Anzola dell&apos;Emilia (BO)
+              </p>
+              <p className="flex items-start gap-2">
+                <FileText className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden />
+                CF / P.IVA 04140151202
+              </p>
+              <p className="flex items-start gap-2">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden />
+                <a href="mailto:info@onetribebologna.it" className={linkClass}>info@onetribebologna.it</a>
+              </p>
+              <p className="flex items-start gap-2">
+                <Mail className="mt-0.5 h-4 w-4 shrink-0 text-brand-blue" aria-hidden />
+                <span>PEC: <a href="mailto:bug.asd@pec.it" className={linkClass}>bug.asd@pec.it</a></span>
+              </p>
+            </address>
+          </div>
+
+          <div className="space-y-4 md:col-span-3">
+            <h2 className={headingClass}>Informative</h2>
+            <ul className="space-y-0 font-sans md:space-y-2 text-sm text-muted-foreground">
+              <li><Link href="/privacy-policy" className={linkClass}>Privacy &amp; Cookie Policy</Link></li>
+              <li><Link href="/safeguarding-policy" className={linkClass}>Safeguarding</Link></li>
+              <li>
+                <a href="https://app.golee.it" target="_blank" rel="noopener noreferrer" className={linkClass}>
+                  Area soci (Golee)
+                </a>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <hr className="border-white/5" />
-
-        <div className="flex flex-col sm:flex-row justify-between items-center gap-4 text-center sm:text-left font-sans text-[10px] text-muted-foreground">
-          <div>
-            <p>Copyright &copy; {new Date().getFullYear()} BUG ASD. Tutti i diritti riservati.</p>
-            <p className="mt-0.5">Associazione Sportiva Dilettantistica affiliata alla FIFD.</p>
-          </div>
-          <div className="flex items-center gap-1">
-            <span>Made with</span>
-            <Heart className="w-3 h-3 text-brand-red fill-brand-red" />
-            <span>& Spirit of the Game.</span>
-          </div>
+        <div className="mt-12 flex flex-col gap-2 border-t border-white/5 pt-6 font-sans text-xs text-muted-foreground sm:flex-row sm:items-center sm:justify-between">
+          <p>&copy; {new Date().getFullYear()} BUG ASD. Tutti i diritti riservati.</p>
+          <p>Associazione Sportiva Dilettantistica affiliata alla FIFD.</p>
         </div>
       </div>
     </footer>

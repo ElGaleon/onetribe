@@ -4,23 +4,11 @@ import React, { useState, useEffect } from "react"
 import { useParams } from "next/navigation"
 import Link from "next/link"
 import Image from "next/image"
-import { 
-  Calendar, 
-  User, 
-  ArrowLeft, 
-  Share2, 
-  Link as LinkIcon, 
-  Check, 
-  ChevronLeft,
-  ChevronRight,
-  MapPin,
-  Navigation
-} from "lucide-react"
+import { ArrowLeft, MapPin, Navigation } from "lucide-react"
 
 import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
-import OneTribeLogo from "@/app/svg/one-tribe-logo"
-import { FacebookIcon, WhatsappIcon, XIcon } from "@/components/ui/social-icons"
-import { defaultArticles, mergeStoredArticles, type Article } from "../articles-data"
+import { PageHeader } from "@/components/page-header"
+import { defaultArticles } from "../articles-data"
 import { SiteFooter } from "@/components/site-footer"
 
 const narrativeTerms = [
@@ -278,7 +266,7 @@ const OpenDaySchedule = ({ block }: { block: string }) => {
         href={mapsHref(event.venueKey)}
         target="_blank"
         rel="noopener noreferrer"
-        className={`block w-full rounded-sm border px-2 py-1 text-left leading-tight transition-expo hover:bg-white/[0.08] active:translate-y-px ${style.chip} ${compact ? "text-[11px]" : "text-[10px]"}`}
+        className={`block w-full rounded-sm border px-2 py-1 text-left leading-tight transition-expo hover:bg-white/[0.08] active:translate-y-px ${style.chip} ${compact ? "text-xs" : "text-xs"}`}
       >
         <span className="flex items-center gap-1.5 font-semibold text-white">
           <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
@@ -286,8 +274,8 @@ const OpenDaySchedule = ({ block }: { block: string }) => {
         </span>
         <span className="block text-current opacity-90">{event.time}</span>
         {compact && venue && (
-          <span className="mt-1 flex items-start gap-1.5 text-[10px] leading-snug text-slate-200/90">
-            <MapPin className="mt-0.5 h-3 w-3 shrink-0" />
+          <span className="mt-1 flex items-start gap-1.5 text-xs leading-snug text-slate-200/90">
+            <MapPin className="mt-0.5 h-3 w-3 shrink-0" aria-hidden />
             {venue.label}
           </span>
         )}
@@ -296,248 +284,173 @@ const OpenDaySchedule = ({ block }: { block: string }) => {
   }
 
   return (
-    <div className="space-y-5">
-      <div className="rounded-xl border border-white/[0.08] bg-brand-navy/45 p-3 shadow-[0_22px_70px_rgba(8,12,28,0.22)]">
-        <div className="mb-3 flex flex-wrap gap-2 px-1">
+    <div className="space-y-14">
+      <div>
+        <h3 className="font-display text-4xl uppercase italic leading-none text-white">
+          Calendario Open Day
+        </h3>
+        <p className="mt-2 text-sm text-white/70">Settembre 2026. Tocca un allenamento per aprire la mappa.</p>
+
+        <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
           {Object.values(teamStyles).map((style) => (
-            <span
-              key={style.label}
-              className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 font-montserrat text-[10px] font-semibold uppercase tracking-[0.1em] ${style.chip}`}
-            >
-              <span className={`h-1.5 w-1.5 rounded-full ${style.dot}`} />
+            <li key={style.label} className="flex items-center gap-2 text-sm font-semibold text-white/85">
+              <span className={`h-2 w-2 rounded-full ${style.dot}`} aria-hidden />
               {style.label}
-            </span>
+            </li>
+          ))}
+        </ul>
+
+        <div className="mt-6 hidden grid-cols-7 gap-px overflow-hidden rounded-sm border border-white/[0.08] bg-white/[0.08] md:grid">
+          {["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"].map((day) => (
+            <div key={day} className="bg-[#11172c] px-2 py-2 text-center text-xs font-semibold uppercase tracking-[0.12em] text-brand-blue">
+              {day}
+            </div>
+          ))}
+
+          {calendarCells.map(({ date, dayEvents }, index) => (
+            <div key={`${date ?? "empty"}-${index}`} className="min-h-28 bg-[#192039] p-2">
+              {date && (
+                <>
+                  <span className="mb-2 block font-display text-2xl italic leading-none text-white">{date}</span>
+                  <div className="space-y-1">
+                    {dayEvents.slice(0, 3).map((event) => eventLink(event))}
+                    {dayEvents.length > 3 && (
+                      <p className="px-1 text-xs font-semibold uppercase tracking-[0.08em] text-brand-blue">
+                        +{dayEvents.length - 3} altri
+                      </p>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
           ))}
         </div>
 
-        <div className="hidden md:block">
-          <div className="mb-3 flex items-end justify-between gap-4 px-1">
-            <div>
-              <p className="font-montserrat text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-red">
-                Settembre 2026
-              </p>
-              <h3 className="font-bebas text-4xl uppercase italic leading-none text-white">
-                Calendario Open Day
-              </h3>
-            </div>
-            <p className="max-w-xs text-right font-sans text-xs leading-relaxed text-slate-300">
-              Tutte le occasioni libere per provare con U15, U17, U20 e Master.
-            </p>
-          </div>
+        <div className="mt-6 space-y-8 md:hidden">
+          {mobileWeeks.map((week) => {
+            const weekEvents = events
+              .filter((event) => week.dates.includes(event.date))
+              .sort((a, b) => a.date - b.date || a.time.localeCompare(b.time))
+            const groupedDays = week.dates
+              .map((date) => ({ date, events: weekEvents.filter((event) => event.date === date) }))
+              .filter((day) => day.events.length > 0)
 
-          <div className="grid grid-cols-7 gap-px overflow-hidden rounded-lg border border-white/[0.06] bg-white/[0.06]">
-            {["Lun", "Mar", "Mer", "Gio", "Ven", "Sab", "Dom"].map((day) => (
-              <div key={day} className="bg-[#11172c] px-2 py-2 text-center font-montserrat text-[10px] font-semibold uppercase tracking-[0.12em] text-brand-blue">
-                {day}
-              </div>
-            ))}
-
-            {calendarCells.map(({ date, dayEvents }, index) => (
-              <div
-                key={`${date ?? "empty"}-${index}`}
-                className="min-h-28 bg-[#192039]/96 p-2"
-              >
-                {date && (
-                  <>
-                    <div className="mb-2 flex items-center justify-between">
-                      <span className="font-bebas text-2xl italic leading-none text-white">
-                        {date}
-                      </span>
-                      {dayEvents.length > 0 && (
-                        <span className="rounded-full bg-brand-red px-1.5 py-0.5 font-montserrat text-[9px] font-semibold text-white">
-                          {dayEvents.length}
+            return (
+              <section key={week.label}>
+                <h4 className="text-xs font-semibold uppercase tracking-[0.12em] text-brand-blue">{week.label}</h4>
+                <div className="mt-2 divide-y divide-white/10 border-t border-white/10">
+                  {groupedDays.map(({ date, events: dayEvents }) => (
+                    <div key={`${week.label}-${date}`} className="grid grid-cols-[3rem_1fr] gap-3 py-3">
+                      <div className="text-center">
+                        <span className="block font-display text-3xl italic leading-none text-white">{date}</span>
+                        <span className="block text-xs uppercase tracking-[0.08em] text-white/70">
+                          {dayEvents[0]?.day.slice(0, 3)}
                         </span>
-                      )}
+                      </div>
+                      <div className="space-y-2">{dayEvents.map((event) => eventLink(event, true))}</div>
                     </div>
-                    <div className="space-y-1">
-                      {dayEvents.slice(0, 3).map((event) => (
-                        eventLink(event)
-                      ))}
-                      {dayEvents.length > 3 && (
-                        <p className="px-1 font-montserrat text-[9px] font-semibold uppercase tracking-[0.08em] text-brand-blue">
-                          +{dayEvents.length - 3} altri
-                        </p>
-                      )}
-                    </div>
-                  </>
-                )}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="md:hidden">
-          <div className="mb-4 px-1">
-            <p className="font-montserrat text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-red">
-              Settembre 2026
-            </p>
-            <h3 className="font-bebas text-4xl uppercase italic leading-none text-white">
-              Calendario Open Day
-            </h3>
-          </div>
-
-          <div className="space-y-4">
-            {mobileWeeks.map((week) => {
-              const weekEvents = events
-                .filter((event) => week.dates.includes(event.date))
-                .sort((a, b) => a.date - b.date || a.time.localeCompare(b.time))
-              const groupedDays = week.dates
-                .map((date) => ({
-                  date,
-                  events: weekEvents.filter((event) => event.date === date),
-                }))
-                .filter((day) => day.events.length > 0)
-
-              return (
-                <section key={week.label} className="rounded-lg border border-white/[0.07] bg-[#11172c]/55 p-3">
-                  <h4 className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-blue">
-                    {week.label}
-                  </h4>
-                  <div className="mt-3 space-y-3">
-                    {groupedDays.map(({ date, events: dayEvents }) => {
-                      const firstEvent = dayEvents[0]
-
-                      return (
-                        <div key={`${week.label}-${date}`} className="grid grid-cols-[48px_1fr] gap-3 rounded-md border border-white/[0.07] bg-brand-navy/45 p-2">
-                          <div className="text-center">
-                            <span className="block font-bebas text-3xl italic leading-none text-white">
-                              {date}
-                            </span>
-                            <span className="block font-montserrat text-[9px] uppercase tracking-[0.08em] text-slate-300">
-                              {firstEvent?.day.slice(0, 3)}
-                            </span>
-                          </div>
-                          <div className="space-y-2">
-                            {dayEvents.map((event) => eventLink(event, true))}
-                          </div>
-                        </div>
-                      )
-                    })}
-                  </div>
-                </section>
-              )
-            })}
-          </div>
+                  ))}
+                </div>
+              </section>
+            )
+          })}
         </div>
       </div>
 
-      <section className="rounded-xl border border-white/[0.08] bg-[#11172c]/78 p-4 shadow-[0_22px_70px_rgba(8,12,28,0.18)]">
-        <div className="mb-4">
-          <p className="font-montserrat text-[10px] font-semibold uppercase tracking-[0.16em] text-brand-red">
-            Ogni settimana
-          </p>
-          <h3 className="font-bebas text-4xl uppercase italic leading-none text-white">
-            Allenamenti divisi per squadra
-          </h3>
-        </div>
-
-        <div className="grid gap-3 sm:grid-cols-2">
+      <div>
+        <h3 className="font-display text-4xl uppercase italic leading-none text-white">
+          Allenamenti per squadra
+        </h3>
+        <div className="mt-6 grid gap-x-10 gap-y-8 sm:grid-cols-2">
           {teams.map((team) => (
-            <div
-              key={team.teamName}
-              className={`rounded-lg border ${teamStyles[team.teamName]?.border ?? "border-white/[0.08]"} bg-brand-navy/45 p-4 shadow-[0_16px_44px_rgba(8,12,28,0.16)]`}
-            >
-              <h3 className={`font-bebas text-3xl uppercase italic leading-none tracking-tight ${teamStyles[team.teamName]?.text ?? "text-brand-blue"}`}>
+            <div key={team.teamName} className="border-t border-white/15 pt-4">
+              <h4 className={`font-display text-3xl uppercase italic leading-none ${teamStyles[team.teamName]?.text ?? "text-brand-blue"}`}>
                 {team.teamName}
-              </h3>
-              <div className="mt-3 space-y-2">
+              </h4>
+              <ul className="mt-3 divide-y divide-white/10">
                 {team.sessions.map((session) => (
-                  <a
-                    key={`${team.teamName}-${session.day}-${session.time}-${session.venueKey}`}
-                    href={mapsHref(session.venueKey)}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group block w-full rounded-md border border-white/[0.07] bg-white/[0.04] px-3 py-3 text-left transition-colors hover:border-brand-blue/35 hover:bg-white/[0.06] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/70"
-                  >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="min-w-0">
-                        <div className="font-montserrat text-[11px] font-semibold uppercase tracking-[0.08em] text-white">
+                  <li key={`${team.teamName}-${session.day}-${session.time}-${session.venueKey}`}>
+                    <a
+                      href={mapsHref(session.venueKey)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex min-h-11 items-center justify-between gap-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/70"
+                    >
+                      <span className="min-w-0">
+                        <span className="block text-sm font-semibold uppercase tracking-[0.08em] text-white">
                           {session.day} · {session.time}
-                        </div>
-                        <div className="mt-1 text-xs leading-relaxed text-slate-300">
-                          {session.venue}
-                        </div>
-                      </div>
-                      <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-brand-blue/25 bg-brand-blue/[0.08] text-brand-blue transition-colors group-hover:border-brand-blue/45 group-hover:bg-brand-blue/[0.14]">
-                        <Navigation className="h-4 w-4" />
+                        </span>
+                        <span className="mt-0.5 block text-sm text-white/70">{session.venue}</span>
                       </span>
-                    </div>
-                  </a>
+                      <Navigation className="h-4 w-4 shrink-0 text-brand-blue" aria-hidden />
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             </div>
           ))}
         </div>
-      </section>
+      </div>
     </div>
   )
 }
 
-const renderArticleTitle = (title: string) => {
-  const parts = title.split(/(ONE TRIBE)/gi)
-
-  return parts.map((part, index) => {
-    if (part.toLowerCase() !== "one tribe") {
-      return part
-    }
-
-    return (
-      <span key={`${part}-${index}`} className="text-brand-red">
+const renderArticleTitle = (title: string) =>
+  title.split(/(ONE TRIBE)/gi).map((part, index) =>
+    part.toLowerCase() === "one tribe" ? (
+      <span key={`${part}-${index}`} className="text-brand-coral">
         {part}
       </span>
+    ) : (
+      part
     )
-  })
-}
+  )
+
+const linkClass =
+  "inline-flex min-h-11 items-center text-brand-blue underline decoration-brand-blue/40 underline-offset-4 transition-colors hover:text-white"
 
 const ArticleBody = ({ content }: { content: string }) => {
   const blocks = content.split(/\n{2,}/).map((block) => block.trim()).filter(Boolean)
 
   return (
-    <div className="space-y-7">
+    <div className="space-y-6">
       {blocks.map((block, index) => {
         if (block.startsWith("Instagram:")) {
-          const url = block.replace("Instagram:", "").trim()
-
           return (
             <a
               key={block}
-              href={url}
+              href={block.replace("Instagram:", "").trim()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl border border-brand-red/35 bg-brand-red/[0.13] px-4 py-3 font-montserrat text-xs font-semibold uppercase tracking-[0.12em] text-white transition-expo hover:-translate-y-0.5 hover:border-brand-red/60 hover:bg-brand-red/[0.2]"
+              className="inline-flex h-11 items-center rounded-sm bg-brand-red px-5 font-display text-lg italic uppercase tracking-wide text-white transition-colors hover:bg-[#B23347]"
             >
-              <LinkIcon className="h-4 w-4 text-brand-blue" />
               Vedi il post su Instagram
             </a>
           )
         }
 
         if (isScheduleBlock(block)) {
-          return <OpenDaySchedule key={block} block={block} />
+          return (
+            <div key={block} className="py-4">
+              <OpenDaySchedule block={block} />
+            </div>
+          )
         }
 
         if (block.includes("Marco Dellavedova") && block.includes("Direttore tecnico")) {
           const [nameRole, email, phone] = block.split("\n").map((line) => line.trim())
 
           return (
-            <div key={block} className="rounded-lg border border-brand-blue/20 bg-brand-blue/[0.08] p-4">
-              <p className="font-montserrat text-sm font-semibold uppercase tracking-[0.08em] text-white">
-                {nameRole}
-              </p>
-              <div className="mt-2 flex flex-col gap-1">
+            <div key={block} className="max-w-3xl border-t border-white/15 pt-4">
+              <p className="font-display text-2xl uppercase italic leading-none text-white">{nameRole}</p>
+              <div className="mt-2 flex flex-col">
                 {email && (
-                  <a
-                    href={`mailto:${email}`}
-                    className="inline-flex font-sans text-sm text-brand-blue underline decoration-brand-blue/40 underline-offset-4 transition-colors hover:text-white"
-                  >
+                  <a href={`mailto:${email}`} className={linkClass}>
                     {email}
                   </a>
                 )}
                 {phone && (
-                  <a
-                    href={`tel:${phone.replace(/\s+/g, "")}`}
-                    className="inline-flex font-sans text-sm text-brand-blue underline decoration-brand-blue/40 underline-offset-4 transition-colors hover:text-white"
-                  >
+                  <a href={`tel:${phone.replace(/\s+/g, "")}`} className={linkClass}>
                     {phone}
                   </a>
                 )}
@@ -551,25 +464,23 @@ const ArticleBody = ({ content }: { content: string }) => {
           const media = sectionMedia[sectionTitle]
 
           return (
-            <section key={sectionTitle} className="space-y-5 border-l-2 border-brand-red/70 pl-5">
-              <h2 className="font-bebas text-4xl uppercase italic leading-none tracking-tight text-white md:text-5xl">
+            <section key={sectionTitle} className="max-w-3xl space-y-5 pt-8">
+              <h2 className="font-display text-3xl uppercase italic leading-none text-white md:text-4xl">
                 {sectionTitle}
               </h2>
               {media && (
-                <div className="relative aspect-[4/5] overflow-hidden rounded-lg border border-white/[0.08] bg-[#11172c] shadow-[0_20px_70px_rgba(8,12,28,0.26)] sm:aspect-[16/11]">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[#11172c] sm:aspect-[16/11]">
                   <Image
                     src={media.src}
                     alt={media.alt}
                     fill
-                    sizes="(min-width: 768px) 768px, calc(100vw - 56px)"
+                    sizes="(min-width: 1024px) 768px, calc(100vw - 32px)"
                     className="object-cover"
                   />
                 </div>
               )}
               {rest.length > 0 && (
-                <p className="text-base leading-8 text-slate-200 md:text-lg">
-                  {highlightNarrative(rest.join("\n"))}
-                </p>
+                <p className="text-base leading-8 text-white/80 md:text-lg">{highlightNarrative(rest.join("\n"))}</p>
               )}
             </section>
           )
@@ -577,14 +488,14 @@ const ArticleBody = ({ content }: { content: string }) => {
 
         if (index === 0) {
           return (
-            <p key={block} className="font-bebas text-4xl uppercase italic leading-none tracking-tight text-brand-blue md:text-5xl">
+            <p key={block} className="max-w-3xl text-xl font-medium leading-relaxed text-white md:text-2xl">
               {highlightNarrative(block)}
             </p>
           )
         }
 
         return (
-          <p key={block} className="text-base leading-8 text-slate-200 md:text-lg">
+          <p key={block} className="max-w-3xl text-base leading-8 text-white/80 md:text-lg">
             {highlightNarrative(block)}
           </p>
         )
@@ -597,73 +508,39 @@ export default function BlogPostDetail() {
   const params = useParams()
   const id = params?.id as string
 
-  const [articles, setArticles] = useState<Article[]>([])
-  const [article, setArticle] = useState<Article | null>(null)
+  const articles = defaultArticles
+  const article = articles.find((art) => art.id === id) ?? null
   const [copied, setCopied] = useState<boolean>(false)
   const [shareUrl, setShareUrl] = useState<string>("")
 
-  const navLinks = [
-    { href: "/squadre", label: "Squadre" },
-    { href: "/ultimate", label: "Ultimate" },
-    { href: "/scuole", label: "Scuole" },
-    { href: "/news", label: "News", active: true },
-    { href: "/contatti", label: "Contatti" },
-    { href: "/soci", label: "Soci" },
-  ]
-
-  // Safe client-side localstorage loading
   useEffect(() => {
-    const saved = localStorage.getItem("one_tribe_news")
-    let currentArticles = defaultArticles
-    if (saved) {
-      currentArticles = mergeStoredArticles(JSON.parse(saved))
-      localStorage.setItem("one_tribe_news", JSON.stringify(currentArticles))
-    } else {
-      localStorage.setItem("one_tribe_news", JSON.stringify(defaultArticles))
-    }
-    setArticles(currentArticles)
-
-    const found = currentArticles.find((art) => art.id === id)
-    if (found) {
-      setArticle(found)
-    }
-
-    if (typeof window !== "undefined") {
-      setShareUrl(window.location.href)
-    }
+    setShareUrl(window.location.href)
   }, [id])
 
   if (!article) {
     return (
-      <div className="min-h-screen bg-brand-navy bg-logo-pattern text-foreground font-sans flex flex-col justify-between">
-        <Navbar01 
-          logo={<OneTribeLogo className="py-2 h-10 cursor-pointer" onClick={() => window.location.href = "/"} />}
-          navigationLinks={navLinks}
-          signInText="Accedi a Golee"
-          ctaText="Entra nel club"
-          onSignInClick={() => window.open("https://app.golee.it", "_blank")}
-          onCtaClick={() => window.location.href = "/contatti"}
-        />
-        <div className="max-w-7xl mx-auto py-24 text-center space-y-6 px-4">
-          <h1 className="font-bebas text-5xl text-white uppercase italic tracking-tighter transform -skew-x-12">
-            Articolo <span className="text-brand-red">Non Trovato</span>
+      <div className="flex min-h-screen flex-col justify-between bg-brand-navy font-sans text-foreground">
+        <Navbar01 />
+        <main className="mx-auto max-w-7xl space-y-6 px-4 py-32 text-center">
+          <h1 className="font-display text-5xl uppercase italic text-white">
+            Articolo <span className="text-brand-coral">non trovato</span>
           </h1>
-          <p className="font-montserrat text-xs text-muted-foreground uppercase tracking-widest max-w-md mx-auto">
-            La notizia cercata potrebbe essere stata rimossa o l&apos;URL non è corretto.
+          <p className="mx-auto max-w-md text-white/75">
+            La notizia cercata potrebbe essere stata rimossa o l&apos;indirizzo non è corretto.
           </p>
-          <Link 
+          <Link
             href="/news"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-brand-red text-white font-montserrat font-bold uppercase tracking-wider text-xs transform -skew-x-12 hover:scale-105 duration-300 shadow-lg shadow-brand-red/20 hover:shadow-brand-red/40"
+            className="inline-flex h-11 items-center gap-2 rounded-sm bg-brand-red px-5 font-display text-lg italic uppercase tracking-wide text-white transition-colors hover:bg-[#B23347]"
           >
-            <ArrowLeft className="w-4 h-4" /> Torna alle News
+            <ArrowLeft className="h-4 w-4" aria-hidden /> Torna alle news
           </Link>
-        </div>
+        </main>
         <SiteFooter />
       </div>
     )
   }
 
-  // Prev / Next article logic
+  // articles are sorted newest first
   const currentIndex = articles.findIndex((art) => art.id === article.id)
   const nextArticle = currentIndex > 0 ? articles[currentIndex - 1] : null
   const prevArticle = currentIndex < articles.length - 1 ? articles[currentIndex + 1] : null
@@ -677,187 +554,102 @@ export default function BlogPostDetail() {
   }
 
   const shareText = `Leggi l'articolo: "${article.title}" su One Tribe Ultimate`
+  const shareLinks = [
+    { label: "Facebook", href: `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}` },
+    { label: "X", href: `https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}` },
+    { label: "WhatsApp", href: `https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + " " + shareUrl)}` },
+  ]
+  const metaLabel = "text-xs font-semibold uppercase tracking-[0.14em] text-white/60"
 
   return (
-    <div className="min-h-screen bg-brand-navy bg-logo-pattern text-foreground font-sans overflow-x-hidden relative">
-      <Navbar01 
-        logo={<OneTribeLogo className="py-2 h-10 cursor-pointer" onClick={() => window.location.href = "/"} />}
-        navigationLinks={navLinks}
-        signInText="Accedi a Golee"
-        ctaText="Entra nel club"
-        onSignInClick={() => window.open("https://app.golee.it", "_blank")}
-        onCtaClick={() => window.location.href = "/contatti"}
-      />
+    <div className="relative min-h-screen overflow-x-hidden bg-brand-navy font-sans text-foreground">
+      <Navbar01 />
 
-      <main className="mx-auto max-w-7xl px-4 pb-20 pt-32 md:px-8 md:pt-36">
-        <Link 
-          href="/news"
-          className="mb-8 inline-flex items-center gap-2 rounded-sm border border-white/10 bg-white/[0.035] px-3 py-2 font-montserrat text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground transition-colors hover:border-brand-blue/35 hover:text-white"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          News
-        </Link>
+      <main>
+        <PageHeader
+          compact
+          eyebrow={article.category}
+          eyebrowClassName="text-brand-blue"
+          title={renderArticleTitle(article.title)}
+          image={article.image}
+          imageAlt=""
+        />
 
-        <section className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
-          <div className="space-y-6 lg:col-span-5">
-            <span className="font-bebas text-lg uppercase italic tracking-widest text-brand-red">
-              {article.category}
-            </span>
-
-            <h1 className="font-bebas text-6xl uppercase italic leading-none tracking-tighter text-white md:text-8xl">
-              {renderArticleTitle(article.title)}
-            </h1>
-
-            <div className="flex flex-wrap items-center gap-4 text-xs uppercase text-muted-foreground">
-              <span className="flex items-center gap-1.5">
-                <Calendar className="w-4 h-4 text-brand-blue" /> {article.date}
-              </span>
-              <span className="flex items-center gap-1.5">
-                <User className="w-4 h-4 text-brand-blue" /> {article.author}
-              </span>
-            </div>
-
-            <p className="border-l-4 border-brand-blue pl-4 text-base font-medium leading-relaxed text-white md:text-lg">
-              {article.excerpt}
-            </p>
-
-            {article.tags && article.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 pt-2">
-                {article.tags.map((tag, idx) => (
-                  <span
-                    key={idx}
-                    className="px-3 py-1 rounded-sm bg-brand-blue/10 border border-brand-blue/30 text-[10px] text-brand-blue font-semibold uppercase tracking-[0.12em] hover:bg-brand-blue/20 duration-200"
-                  >
-                    #{tag}
-                  </span>
-                ))}
-              </div>
-            )}
-          </div>
-
-          <div className="relative h-72 overflow-hidden rounded-xl border border-white/[0.08] bg-[#192039] shadow-[0_28px_90px_rgba(8,12,28,0.32)] sm:h-96 lg:col-span-7">
-            <Image
-              src={article.image}
-              alt={article.title}
-              fill
-              sizes="(min-width: 1024px) 58vw, 100vw"
-              className="object-cover"
-              priority
-            />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#11172C]/50 via-transparent to-transparent" />
-          </div>
-        </section>
-
-        {/* Article Content - High Contrast Legible Layout */}
-        <article className="mx-auto mt-14 max-w-4xl rounded-xl border border-white/[0.08] bg-[#192039]/84 p-6 shadow-[0_28px_90px_rgba(8,12,28,0.22)] md:p-8">
-          <ArticleBody content={article.content} />
-        </article>
-
-        <div className="mx-auto mt-10 max-w-4xl">
-          <hr className="border-white/5" />
-        </div>
-
-        {/* Sharing Widget & Actions Panel */}
-        <div className="mx-auto mt-10 flex max-w-4xl flex-col items-center justify-between gap-6 rounded-xl p-6 glass-card sm:flex-row">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-brand-blue/10 flex items-center justify-center text-brand-blue">
-              <Share2 className="w-5 h-5" />
-            </div>
-            <div>
-              <span className="font-montserrat font-bold text-white text-xs uppercase tracking-wider block">Condividi questo post</span>
-              <span className="font-sans text-[10px] text-muted-foreground block">Diffondi i valori dello Spirit of the Game.</span>
-            </div>
-          </div>
-
-          {/* Social icons row */}
-          <div className="flex flex-wrap gap-3">
-            {/* Facebook Share */}
-            <a
-              href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(shareUrl)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Condividi su Facebook"
-              className="w-10 h-10 rounded-lg bg-brand-navy border border-white/5 flex items-center justify-center text-muted-foreground hover:text-white hover:border-brand-blue hover:bg-brand-navy/80 transition-expo duration-200 cursor-pointer"
-            >
-              <FacebookIcon className="w-4 h-4" />
-            </a>
-
-            {/* X (formerly Twitter) Share */}
-            <a
-              href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(shareUrl)}&text=${encodeURIComponent(shareText)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Condividi su X"
-              className="w-10 h-10 rounded-lg bg-brand-navy border border-white/5 flex items-center justify-center text-muted-foreground hover:text-white hover:border-brand-blue hover:bg-brand-navy/80 transition-expo duration-200 cursor-pointer"
-            >
-              <XIcon className="w-4 h-4" />
-            </a>
-
-            {/* WhatsApp Share */}
-            <a
-              href={`https://api.whatsapp.com/send?text=${encodeURIComponent(shareText + ' ' + shareUrl)}`}
-              target="_blank"
-              rel="noopener noreferrer"
-              title="Condividi su WhatsApp"
-              className="w-10 h-10 rounded-lg bg-brand-navy border border-white/5 flex items-center justify-center text-muted-foreground hover:text-white hover:border-brand-blue hover:bg-brand-navy/80 transition-expo duration-200 cursor-pointer"
-            >
-              <WhatsappIcon className="w-4 h-4" />
-            </a>
-
-            {/* Copy link button */}
-            <button
-              onClick={handleCopyLink}
-              title="Copia link"
-              className={`w-10 h-10 rounded-lg border flex items-center justify-center transition-expo duration-200 cursor-pointer ${
-                copied 
-                  ? "bg-brand-blue/10 border-brand-blue/40 text-brand-blue" 
-                  : "bg-brand-navy border-white/5 text-muted-foreground hover:text-white hover:border-brand-blue hover:bg-brand-navy/80"
-              }`}
-            >
-              {copied ? <Check className="w-4 h-4" /> : <LinkIcon className="w-4 h-4" />}
-            </button>
-            
-            {copied && (
-              <span className="font-montserrat text-[10px] text-brand-blue font-semibold uppercase tracking-wider self-center ml-1">
-                Link copiato
-              </span>
-            )}
-          </div>
-        </div>
-
-        {/* Prev / Next Article Suggestions */}
-        <div className="mx-auto grid max-w-4xl grid-cols-1 gap-4 pt-6 sm:grid-cols-2">
-          {prevArticle ? (
-            <Link 
-              href={`/news/${prevArticle.id}`}
-              className="p-5 glass-card transition-expo hover:scale-[1.02] rounded-xl flex items-center gap-4 text-left group cursor-pointer shadow-md"
-            >
-              <ChevronLeft className="w-8 h-8 text-brand-blue shrink-0 group-hover:-translate-x-1 transition-expo duration-200" />
+        <div className="mx-auto grid max-w-7xl gap-12 px-4 py-14 md:px-8 md:py-20 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-20">
+          <aside className="space-y-8 lg:sticky lg:top-24 lg:self-start">
+            <dl className="space-y-4">
               <div>
-                <span className="font-montserrat text-[9px] text-muted-foreground uppercase tracking-widest block font-bold">Articolo Precedente</span>
-                <span className="font-montserrat font-bold text-white text-xs line-clamp-1 block mt-1 group-hover:text-brand-blue transition-expo duration-200">{prevArticle.title}</span>
+                <dt className={metaLabel}>Data</dt>
+                <dd className="mt-1 text-white">{article.date}</dd>
               </div>
-            </Link>
-          ) : <div className="hidden sm:block" />}
+              <div>
+                <dt className={metaLabel}>Autore</dt>
+                <dd className="mt-1 text-white">{article.author}</dd>
+              </div>
+              {article.tags && article.tags.length > 0 && (
+                <div>
+                  <dt className={metaLabel}>Temi</dt>
+                  <dd className="mt-1 text-white/85">{article.tags.join(", ")}</dd>
+                </div>
+              )}
+            </dl>
 
-          {nextArticle ? (
-            <Link 
-              href={`/news/${nextArticle.id}`}
-              className="p-5 glass-card transition-expo hover:scale-[1.02] rounded-xl flex items-center justify-between gap-4 text-right group cursor-pointer shadow-md"
-            >
-              <div className="text-left sm:text-right">
-                <span className="font-montserrat text-[9px] text-muted-foreground uppercase tracking-widest block font-bold">Prossimo Articolo</span>
-                <span className="font-montserrat font-bold text-white text-xs line-clamp-1 block mt-1 group-hover:text-brand-blue transition-expo duration-200">{nextArticle.title}</span>
-              </div>
-              <ChevronRight className="w-8 h-8 text-brand-blue shrink-0 group-hover:translate-x-1 transition-expo duration-200" />
-            </Link>
-          ) : <div className="hidden sm:block" />}
+            <div>
+              <p className={metaLabel}>Condividi</p>
+              <ul className="mt-1 flex flex-wrap gap-x-5 lg:flex-col">
+                {shareLinks.map((link) => (
+                  <li key={link.label}>
+                    <a href={link.href} target="_blank" rel="noopener noreferrer" className={linkClass}>
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+                <li>
+                  <button type="button" onClick={handleCopyLink} className={`${linkClass} cursor-pointer`}>
+                    {copied ? "Link copiato" : "Copia link"}
+                  </button>
+                </li>
+              </ul>
+            </div>
+          </aside>
+
+          <article>
+            <ArticleBody content={article.content} />
+          </article>
         </div>
 
+        {(prevArticle || nextArticle) && (
+          <nav aria-label="Altre notizie" className="mx-auto max-w-7xl px-4 pb-20 md:px-8 md:pb-28">
+            <div className="grid gap-4 sm:grid-cols-2">
+              {[
+                { article: prevArticle, label: "Notizia precedente" },
+                { article: nextArticle, label: "Notizia successiva" },
+              ].map(({ article: other, label }) =>
+                other ? (
+                  <Link
+                    key={label}
+                    href={`/news/${other.id}`}
+                    className="card-fill group flex flex-col rounded-sm border border-white/[0.08] bg-[#151C34] p-6 no-underline transition-colors duration-200 hover:border-brand-blue/40"
+                  >
+                    <span className={metaLabel}>{label}</span>
+                    <span className="mb-5 mt-3 block font-display text-2xl uppercase italic leading-tight text-white transition-colors duration-300 line-clamp-2 group-hover:text-brand-blue md:text-3xl">
+                      {other.title}
+                    </span>
+                    <div className="mt-auto flex items-center justify-between gap-4 border-t border-white/[0.08] pt-4 font-sans text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
+                      <span>{other.date}</span>
+                      <span>{other.author.split(" ")[0]}</span>
+                    </div>
+                  </Link>
+                ) : (
+                  <div key={label} className="hidden sm:block" />
+                )
+              )}
+            </div>
+          </nav>
+        )}
       </main>
 
       <SiteFooter />
-
     </div>
   )
 }

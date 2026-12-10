@@ -23,7 +23,7 @@ const OneTribeLogo = (props: React.SVGAttributes<SVGElement>) => (
                 stroke="#232C51"
                 strokeMiterlimit={10}
                 strokeWidth={12}
-                d="M136.315 62.942 174.427 6l37.217.001 38.113 56.942-23.54 32.741-66.364-.001-23.538-32.741Z"
+                d="M136.315 62.942 174.427 6l37.217.001 38.113 56.942-23.54 32.741-66.364-.001Z"
             />
         </g>
         <path
