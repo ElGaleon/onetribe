@@ -4,6 +4,7 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { HexGlow } from "@/components/hex-glow";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -39,6 +40,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <div className="noise-overlay" />
+          <HexGlow />
           <SmoothScroll>{children}</SmoothScroll>
           <ScrollReveal />
         </ThemeProvider>

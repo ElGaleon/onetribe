@@ -6,6 +6,7 @@ import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
 import { PageHeader } from "@/components/page-header"
 import { SiteFooter } from "@/components/site-footer"
 import { defaultArticles } from "./articles-data"
+import { thumb } from "@/lib/utils"
 
 export default function News() {
   const articles = defaultArticles
@@ -32,7 +33,7 @@ export default function News() {
             >
               <div className="relative aspect-[16/11] overflow-hidden bg-[#202847]">
                 <Image
-                  src={art.image}
+                  src={thumb(art.image)}
                   alt={art.title}
                   fill
                   sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"

@@ -11,8 +11,10 @@ import { SiteFooter } from "@/components/site-footer"
 import OneTribeLogo from "@/app/svg/one-tribe-logo"
 import OneTribeText from "@/app/svg/one-tribe-text"
 import { CountUp } from "@/components/count-up"
+import { ctaLink } from "@/components/nav-data"
 import { sponsors } from "@/app/sostienici/sponsors-data"
 import { defaultArticles } from "./news/articles-data"
+import { thumb } from "@/lib/utils"
 
 const heroReels = [
   { id: 1, videoSrc: "/videos/hero-reel-h264.mp4" },
@@ -150,9 +152,19 @@ export default function Home() {
             </div>
 
         </div>
+
+        <div className="absolute inset-x-0 bottom-8 z-10 flex justify-center px-4">
+          <Link
+            href={ctaLink.href}
+            style={{ "--d": "750ms" } as React.CSSProperties}
+            className="hero-in rounded-sm bg-brand-red px-10 py-4 font-display text-2xl italic uppercase tracking-wide text-white shadow-lg shadow-black/40 transition-colors duration-200 hover:bg-[#B23347] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/80"
+          >
+            {ctaLink.label}
+          </Link>
+        </div>
       </section>
 
-      <section id="progetto" className="relative py-28 px-4 md:px-8 bg-brand-navy overflow-hidden border-b border-white/5">
+      <section id="progetto" className="hex-surface relative py-28 px-4 md:px-8 bg-brand-navy overflow-hidden border-b border-white/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
 
           <div className="lg:col-span-5 space-y-4">
@@ -176,7 +188,7 @@ export default function Home() {
       </section>
 
       {articles.length > 0 && (
-        <section id="news" className="relative py-20 px-4 md:px-8 bg-[#1B223D] border-y border-white/[0.08]">
+        <section id="news" className="hex-surface relative py-20 px-4 md:px-8 bg-[#1B223D] border-y border-white/[0.08]">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col gap-4 border-b border-white/10 pb-5 mb-9 sm:flex-row sm:items-end sm:justify-between">
               <h2 className="font-display text-5xl md:text-6xl text-white tracking-tight uppercase italic leading-none">
@@ -199,7 +211,7 @@ export default function Home() {
                 >
                   <div className="relative aspect-[16/11] overflow-hidden bg-[#202847]">
                     <Image
-                      src={article.image}
+                      src={thumb(article.image)}
                       alt={article.title}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -225,7 +237,7 @@ export default function Home() {
       )}
 
       {/* Club History */}
-      <section id="storia" className="relative py-28 px-4 md:px-8 bg-brand-navy overflow-hidden border-y border-white/5">
+      <section id="storia" className="hex-surface relative py-28 px-4 md:px-8 bg-brand-navy overflow-hidden border-y border-white/5">
         <div className="max-w-7xl mx-auto relative z-10">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">

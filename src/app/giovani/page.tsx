@@ -1,9 +1,9 @@
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
 
 import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
 import { PageHeader } from "@/components/page-header"
 import { SiteFooter } from "@/components/site-footer"
+import { TryCta } from "@/components/try-cta"
 import { teams } from "@/app/squadre/teams-data"
 
 const youthTeams = ["u15", "u17", "u20"].map((id) => teams[id])
@@ -14,9 +14,6 @@ const pathway = [
   { label: "U15 · U17 · U20", href: "/squadre", body: "Le squadre giovanili, con allenamenti e campionati." },
   { label: "Prime squadre", href: "/squadre", body: "Open, Women e Mixed: il punto di arrivo del percorso." },
 ]
-
-const buttonClass =
-  "group inline-flex w-max items-center gap-2 rounded-sm bg-brand-red px-6 py-3 font-display text-xl italic uppercase tracking-wide text-white transition-colors duration-200 hover:bg-[#B23347] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/80"
 
 export default function GiovaniPage() {
   return (
@@ -54,7 +51,7 @@ export default function GiovaniPage() {
           </p>
         </section>
 
-        <section className="border-y border-white/[0.08] bg-[#192039] px-4 py-20 md:px-8 md:py-28">
+        <section className="hex-surface border-y border-white/[0.08] bg-[#192039] px-4 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-7xl">
             <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">
               Dalle scuole alla <span className="text-brand-blue">prima squadra</span>
@@ -76,20 +73,7 @@ export default function GiovaniPage() {
           </div>
         </section>
 
-        <section className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-16 md:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="font-display text-4xl uppercase italic leading-none tracking-tight text-white md:text-5xl">
-              Vuoi provarlo?
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Scegli la squadra: ti diciamo quando sono gli allenamenti.
-            </p>
-          </div>
-          <Link href="/prova" className={buttonClass}>
-            Prova gratis
-            <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
-          </Link>
-        </section>
+        <TryCta />
       </main>
       <SiteFooter />
     </div>

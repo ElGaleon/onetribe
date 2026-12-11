@@ -67,7 +67,7 @@ Ogni rotta ha un `layout.tsx` minimale che esporta solo i `metadata` (titolo con
 | `/giovani` | Settore giovanile: squadre U15/U17/U20 e percorso scuole → prime squadre |
 | `/camp` | Summer Camp (settimane, prezzi, iscrizione via Golee) |
 | `/sostienici`, `/sostienici/materiale` | Sponsor e partner, diventa sponsor, 5×1000 e donazioni; divise e dischi |
-| `/prova` | Modulo "Prova gratis" (squadra, nome, e-mail) via `mailto:` |
+| `/prova` | Modulo "Vieni a provare" (squadra, nome, e-mail) via `mailto:` |
 | `/squadre` | Griglia delle 7 squadre |
 | `/squadre/[team]` | `open`, `women`, `mixed`, `master`, `u20`, `u17`, `u15`: sede, orari, staff, roster, palmarès |
 | `/ultimate` | Presentazione dello sport, regole, storia, FAQ |
@@ -78,7 +78,7 @@ Ogni rotta ha un `layout.tsx` minimale che esporta solo i `metadata` (titolo con
 
 Il footer ripete le sezioni (un link per gruppo). `/sostienici` contiene sponsor (`sponsors-data.ts`, usato anche dalla home), diventa sponsor, 5×1000 e donazioni; `/sostienici/materiale` mostra divise e dischi. `/camp` è il Summer Camp, `/giovani` il percorso U15-U20.
 
-Navbar: gruppi a tendina (Il Club, Gioca con noi, Scuole e Giovani, News ed Eventi: Notizie, Calendario, Galleria; Sostienici), pulsante "Prova gratis" e Contatti piccolo a destra. Voci e gruppi stanno in `src/components/nav-data.ts`, usato anche dal footer; una voce si aggiunge solo quando la sua pagina esiste. Su mobile i gruppi sono fisarmoniche (`<details>`). Il footer aggiunge i link legali.
+Navbar: gruppi a tendina (Il Club, Gioca con noi, Scuole e Giovani, News ed Eventi: Notizie, Calendario, Galleria; Sostienici), Contatti a destra; il pulsante "Vieni a provare" sta solo nell'hero della home, in basso al centro. Voci e gruppi stanno in `src/components/nav-data.ts`, usato anche dal footer; una voce si aggiunge solo quando la sua pagina esiste. Su mobile i gruppi sono fisarmoniche (`<details>`). Il footer aggiunge i link legali.
 
 ---
 

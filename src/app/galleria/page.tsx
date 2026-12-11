@@ -7,6 +7,7 @@ import { Play, X } from "lucide-react"
 import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
 import { PageHeader } from "@/components/page-header"
 import { SiteFooter } from "@/components/site-footer"
+import { thumb } from "@/lib/utils"
 
 const photos = Array.from({ length: 8 }, (_, i) => `/images/onetribe-${i + 1}.jpg`)
 
@@ -85,7 +86,7 @@ export default function GalleriaPage() {
                   className={`group relative block aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-sm border border-white/[0.08] bg-[#202847] ${focusRing}`}
                 >
                   <Image
-                    src={src}
+                    src={thumb(src)}
                     alt={`Foto One Tribe ${i + 1}`}
                     fill
                     sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
@@ -97,7 +98,7 @@ export default function GalleriaPage() {
           </ul>
         </section>
 
-        <section className="border-t border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-24">
+        <section className="hex-surface border-t border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-24">
           <div className="mx-auto max-w-7xl">
             <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">
               Video

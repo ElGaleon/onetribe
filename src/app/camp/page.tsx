@@ -117,7 +117,7 @@ export default function SummerCamp() {
       </section>
 
       {/* Info Box Cards (Logistics) */}
-      <section className="border-y border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-24">
+      <section className="hex-surface border-y border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-24">
         <motion.div 
           variants={containerVariants}
           initial="hidden"

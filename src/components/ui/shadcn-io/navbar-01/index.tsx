@@ -7,7 +7,7 @@ import { ChevronDown, Menu, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { cn } from '@/lib/utils';
 import OneTribeLogo from "@/app/svg/one-tribe-logo";
-import { contactLink, ctaLink, isItemActive, navGroups } from '@/components/nav-data';
+import { contactLink, isItemActive, navGroups } from '@/components/nav-data';
 
 const focusRing = 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/80';
 
@@ -178,20 +178,21 @@ export const Navbar01 = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLE
               href={contactLink.href}
               aria-current={isItemActive(pathname, contactLink) ? 'page' : undefined}
               className={cn(
-                'hidden text-xs font-semibold uppercase tracking-[0.14em] text-white/70 transition-colors hover:text-white min-[1060px]:inline',
-                focusRing
+                'group relative hidden h-16 items-center font-display text-lg italic uppercase tracking-wide transition-colors min-[1060px]:flex',
+                focusRing,
+                isItemActive(pathname, contactLink) ? 'text-white' : 'text-white/70 hover:text-white'
               )}
             >
               {contactLink.label}
-            </Link>
-            <Link
-              href={ctaLink.href}
-              className={cn(
-                'rounded-sm bg-brand-red px-4 py-2 font-display text-lg italic uppercase tracking-wide text-white transition-colors duration-200 hover:bg-[#B23347]',
-                focusRing
-              )}
-            >
-              {ctaLink.label}
+              <span
+                aria-hidden
+                className={cn(
+                  'absolute inset-x-0 bottom-3 h-0.5 origin-left bg-brand-red',
+                  isItemActive(pathname, contactLink)
+                    ? 'animate-[underline-in_0.6s_var(--ease-out)_both]'
+                    : 'scale-x-0 transition-transform duration-300 ease-out group-hover:scale-x-100'
+                )}
+              />
             </Link>
             <button
               type="button"
@@ -263,6 +264,7 @@ export const Navbar01 = React.forwardRef<HTMLElement, React.HTMLAttributes<HTMLE
             </nav>
           </div>
         )}
+
       </header>
     );
   }

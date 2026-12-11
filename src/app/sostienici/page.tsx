@@ -72,7 +72,7 @@ export default function SostieniciPage() {
           </div>
         </section>
 
-        <section id="donazioni" className="scroll-mt-24 border-y border-white/[0.08] bg-[#192039] px-4 py-20 md:px-8 md:py-28">
+        <section id="donazioni" className="hex-surface scroll-mt-24 border-y border-white/[0.08] bg-[#192039] px-4 py-20 md:px-8 md:py-28">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-10 lg:grid-cols-12">
             <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl lg:col-span-5">
               5×1000 e <span className="text-brand-blue">donazioni</span>

@@ -19,7 +19,7 @@ export default function ProvaPage() {
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const body = `Vorrei provare un allenamento.\nSquadra: ${f.get("team")}\n\n—\n${f.get("name")}\n${f.get("email")}`
-    window.location.href = `mailto:${FORM_TO}?subject=${encodeURIComponent("Prova gratis")}&body=${encodeURIComponent(body)}`
+    window.location.href = `mailto:${FORM_TO}?subject=${encodeURIComponent("Vieni a provare")}&body=${encodeURIComponent(body)}`
     setSent(true)
   }
 
@@ -29,7 +29,7 @@ export default function ProvaPage() {
 
       <main>
         <PageHeader
-          title="Prova gratis"
+          title="Vieni a provare"
           description="Il primo allenamento è gratuito. Scegli la squadra, ti scriviamo noi."
           image="/images/onetribe-4.jpg"
         />

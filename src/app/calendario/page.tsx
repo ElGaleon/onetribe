@@ -108,7 +108,7 @@ export default function CalendarioPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-20">
+        <section className="hex-surface border-y border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-20">
           <div className="mx-auto max-w-7xl">
             <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">
               Allenamenti <span className="text-brand-blue">settimanali</span>

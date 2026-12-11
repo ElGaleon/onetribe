@@ -53,7 +53,7 @@ export const navGroups: NavGroup[] = [
   },
 ]
 
-export const ctaLink: NavItem = { href: "/prova", label: "Prova gratis" }
+export const ctaLink: NavItem = { href: "/prova", label: "Vieni a provare" }
 export const contactLink: NavItem = { href: "/contatti", label: "Contatti" }
 
 export function isItemActive(pathname: string, { href, exact }: NavItem) {

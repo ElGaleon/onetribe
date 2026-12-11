@@ -12,6 +12,9 @@ const values = [
   { title: "Comunità", body: "Allenamenti, viaggi e tornei: ogni atleta trova il proprio spazio e cresce insieme agli altri." },
 ]
 
+// Sezione nascosta: metti true per riattivarla.
+const showBoard = false
+
 const boardMembers = [
   { name: "Piero Pisano", role: "Presidente" },
   { name: "Sergio Albertazzi", role: "Vicepresidente" },
@@ -24,7 +27,7 @@ const boardMembers = [
 
 export const metadata: Metadata = {
   title: "Il Club",
-  description: "Storia, valori e consiglio direttivo di One Tribe Bologna, società BUG ASD.",
+  description: "Storia e valori di One Tribe Bologna, società BUG ASD.",
 }
 
 export default function ClubPage() {
@@ -56,7 +59,7 @@ export default function ClubPage() {
           </div>
         </section>
 
-        <section className="border-y border-white/[0.08] bg-[#192039] px-4 py-20 md:px-8 md:py-28">
+        <section className="hex-surface border-y border-white/[0.08] bg-[#192039] px-4 py-20 md:px-8 md:py-28">
           <div className="mx-auto max-w-7xl">
             <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">
               Valori
@@ -72,23 +75,25 @@ export default function ClubPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28">
-          <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">
-            Consiglio direttivo
-          </h2>
-          <ul className="mt-10 grid grid-cols-1 gap-x-16 md:grid-cols-2">
-            {boardMembers.map((m) => (
-              <li key={m.name} className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] py-4">
-                <span className="font-bold text-white">{m.name}</span>
-                <span className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">{m.role}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="mt-8 text-sm text-white/65">
-            Gli allenatori di ogni squadra sono nelle{" "}
-            <Link href="/squadre" className="text-brand-blue underline underline-offset-4">pagine delle squadre</Link>.
-          </p>
-        </section>
+        {showBoard && (
+          <section className="mx-auto max-w-7xl px-4 py-20 md:px-8 md:py-28">
+            <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">
+              Consiglio direttivo
+            </h2>
+            <ul className="mt-10 grid grid-cols-1 gap-x-16 md:grid-cols-2">
+              {boardMembers.map((m) => (
+                <li key={m.name} className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] py-4">
+                  <span className="font-bold text-white">{m.name}</span>
+                  <span className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">{m.role}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-8 text-sm text-white/65">
+              Gli allenatori di ogni squadra sono nelle{" "}
+              <Link href="/squadre" className="text-brand-blue underline underline-offset-4">pagine delle squadre</Link>.
+            </p>
+          </section>
+        )}
       </main>
       <SiteFooter />
     </div>
