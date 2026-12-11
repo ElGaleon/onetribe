@@ -10,7 +10,7 @@ export interface NavGroup {
   items: NavItem[]
 }
 
-// Una voce entra qui solo quando la sua pagina esiste (Sostienici, Giovani, Calendario... nelle prossime fasi)
+// Una voce entra qui solo quando la sua pagina esiste (Sostienici, Giovani... nelle prossime fasi)
 export const navGroups: NavGroup[] = [
   {
     label: "Il Club",
@@ -32,7 +32,11 @@ export const navGroups: NavGroup[] = [
   },
   {
     label: "News ed Eventi",
-    items: [{ href: "/news", label: "Notizie" }],
+    items: [
+      { href: "/news", label: "Notizie" },
+      { href: "/calendario", label: "Calendario" },
+      { href: "/galleria", label: "Galleria" },
+    ],
   },
 ]
 
