@@ -7,8 +7,8 @@ import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
 import { PageHeader } from "@/components/page-header"
 import { SiteFooter } from "@/components/site-footer"
 import { fieldClass, labelClass } from "@/components/form-styles"
+import { FORM_TO } from "@/lib/site"
 
-const FORM_TO = "info@bugasd.it"
 
 const contacts: { icon: LucideIcon; label: string; lines: React.ReactNode[] }[] = [
   {
@@ -29,16 +29,6 @@ const contacts: { icon: LucideIcon; label: string; lines: React.ReactNode[] }[] 
     label: "Segreteria",
     lines: ["Lunedì e mercoledì, 17:00–19:30", <span key="r" className="text-white/60">Risposte e-mail entro 48 ore</span>],
   },
-]
-
-const boardMembers = [
-  { name: "Piero Pisano", role: "Presidente" },
-  { name: "Sergio Albertazzi", role: "Vicepresidente" },
-  { name: "Silvia Bargellini", role: "Tesoriere" },
-  { name: "Chiara Neri", role: "Segretario Generale" },
-  { name: "Matteo Sandri", role: "Consigliere" },
-  { name: "Elena Rossi", role: "Consigliere" },
-  { name: "Luca Bianchi", role: "Consigliere" },
 ]
 
 export default function Contatti() {
@@ -131,23 +121,6 @@ export default function Contatti() {
           </div>
         </section>
 
-        <section className="border-t border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-24">
-          <div className="mx-auto max-w-7xl">
-            <div>
-              <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">
-                Consiglio direttivo
-              </h2>
-              <ul className="mt-10 grid grid-cols-1 gap-x-16 md:grid-cols-2">
-                {boardMembers.map((m) => (
-                  <li key={m.name} className="flex items-baseline justify-between gap-4 border-b border-white/[0.08] py-4">
-                    <span className="font-bold text-white">{m.name}</span>
-                    <span className="text-xs font-semibold uppercase tracking-[0.12em] text-white/60">{m.role}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
       </main>
       <SiteFooter />
     </div>

@@ -10,6 +10,7 @@ import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
 import { PageHeader } from "@/components/page-header"
 import { defaultArticles } from "../articles-data"
 import { SiteFooter } from "@/components/site-footer"
+import { thumb } from "@/lib/utils"
 
 const narrativeTerms = [
   "One Tribe",
@@ -471,7 +472,7 @@ const ArticleBody = ({ content }: { content: string }) => {
               {media && (
                 <div className="relative aspect-[4/5] overflow-hidden rounded-sm bg-[#11172c] sm:aspect-[16/11]">
                   <Image
-                    src={media.src}
+                    src={thumb(media.src)}
                     alt={media.alt}
                     fill
                     sizes="(min-width: 1024px) 768px, calc(100vw - 32px)"

@@ -11,7 +11,10 @@ import { SiteFooter } from "@/components/site-footer"
 import OneTribeLogo from "@/app/svg/one-tribe-logo"
 import OneTribeText from "@/app/svg/one-tribe-text"
 import { CountUp } from "@/components/count-up"
+import { ctaLink } from "@/components/nav-data"
+import { sponsors } from "@/app/sostienici/sponsors-data"
 import { defaultArticles } from "./news/articles-data"
+import { thumb } from "@/lib/utils"
 
 const heroReels = [
   { id: 1, videoSrc: "/videos/hero-reel-h264.mp4" },
@@ -118,19 +121,6 @@ const HeroVideoBackdrop = () => {
 export default function Home() {
   const articles = defaultArticles
 
-  const sponsors = [
-    { name: "Lavoro più", url: "/images/sponsors/lavoropiu.webp" },
-    { name: "NaturaSi", url: "/images/sponsors/naturasi.webp" },
-    { name: "Mielizia", url: "/images/sponsors/mielizia.webp" },
-    { name: "3Cime", url: "/images/sponsors/3cime.webp" },
-    { name: "BDC28", url: "/images/sponsors/bdc28.webp" },
-    { name: "CSI", url: "/images/sponsors/csi.webp" },
-    { name: "Meridiana Medical", url: "/images/sponsors/meridiana-medical.webp" },
-    { name: "Creatiwe", url: "/images/sponsors/creatiwe.webp" },
-    { name: "Espresso", url: "/images/sponsors/espresso.webp" },
-    { name: "Hanky & Panky - Parrucchieri", url: "/images/sponsors/hanky.webp" },
-  ]
-
   return (
     <div className="min-h-screen bg-brand-navy text-foreground font-sans overflow-x-hidden selection:bg-brand-red selection:text-white">
       <Navbar01 />
@@ -154,7 +144,7 @@ export default function Home() {
 
             <div className="mt-7 w-[300px] max-w-[92vw] text-center sm:w-[520px] md:w-[720px]">
               <p style={{ "--d": "350ms" } as React.CSSProperties} className="hero-title font-display text-3xl uppercase italic leading-[1.08] text-white sm:text-4xl md:text-5xl">
-                Libertà. Lealtà. Inclusione.
+                <span className="fill-word">Libertà.</span> <span className="fill-word">Lealtà.</span> <span className="fill-word">Inclusione.</span>
               </p>
               <p style={{ "--d": "550ms" } as React.CSSProperties} className="hero-in mx-auto mt-3 max-w-2xl font-sans text-sm font-medium leading-relaxed text-[#E3E8F4] md:text-base">
                 Ultimate Frisbee a Bologna. Oltre 200 atleti, dalle scuole alla prima squadra.
@@ -162,9 +152,19 @@ export default function Home() {
             </div>
 
         </div>
+
+        <div className="absolute inset-x-0 bottom-8 z-10 flex justify-center px-4">
+          <Link
+            href={ctaLink.href}
+            style={{ "--d": "750ms" } as React.CSSProperties}
+            className="hero-in rounded-sm bg-brand-red px-10 py-4 font-display text-2xl italic uppercase tracking-wide text-white shadow-lg shadow-black/40 transition-colors duration-200 hover:bg-[#B23347] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/80"
+          >
+            {ctaLink.label}
+          </Link>
+        </div>
       </section>
 
-      <section id="progetto" className="relative py-28 px-4 md:px-8 bg-brand-navy overflow-hidden border-b border-white/5">
+      <section id="progetto" className="hex-surface relative py-28 px-4 md:px-8 bg-brand-navy overflow-hidden border-b border-white/5">
         <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
 
           <div className="lg:col-span-5 space-y-4">
@@ -188,7 +188,7 @@ export default function Home() {
       </section>
 
       {articles.length > 0 && (
-        <section id="news" className="relative py-20 px-4 md:px-8 bg-[#1B223D] border-y border-white/[0.08]">
+        <section id="news" className="hex-surface relative py-20 px-4 md:px-8 bg-[#1B223D] border-y border-white/[0.08]">
           <div className="max-w-7xl mx-auto">
             <div className="flex flex-col gap-4 border-b border-white/10 pb-5 mb-9 sm:flex-row sm:items-end sm:justify-between">
               <h2 className="font-display text-5xl md:text-6xl text-white tracking-tight uppercase italic leading-none">
@@ -211,7 +211,7 @@ export default function Home() {
                 >
                   <div className="relative aspect-[16/11] overflow-hidden bg-[#202847]">
                     <Image
-                      src={article.image}
+                      src={thumb(article.image)}
                       alt={article.title}
                       fill
                       sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -237,7 +237,7 @@ export default function Home() {
       )}
 
       {/* Club History */}
-      <section id="storia" className="relative py-28 px-4 md:px-8 bg-brand-navy overflow-hidden border-y border-white/5">
+      <section id="storia" className="hex-surface relative py-28 px-4 md:px-8 bg-brand-navy overflow-hidden border-y border-white/5">
         <div className="max-w-7xl mx-auto relative z-10">
           
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -266,9 +266,17 @@ export default function Home() {
 
       <section id="sponsor" className="bg-brand-red px-4 py-20 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-10 font-display text-4xl uppercase italic leading-none text-brand-navy md:text-5xl">
-            Sponsor
-          </h2>
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-display text-4xl uppercase italic leading-none text-brand-navy md:text-5xl">
+              Sponsor
+            </h2>
+            <Link
+              href="/sostienici"
+              className="inline-flex min-h-11 w-max items-center border-b border-brand-navy/40 text-xs font-semibold uppercase tracking-[0.14em] text-brand-navy transition-colors hover:border-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
+            >
+              Sostienici
+            </Link>
+          </div>
           <div className="grid grid-cols-2 items-center gap-x-6 gap-y-4 sm:grid-cols-3 md:grid-cols-5">
             {sponsors.map((sponsor) => (
               <Image

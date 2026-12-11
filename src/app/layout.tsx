@@ -1,9 +1,10 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Anton, Roboto } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { ScrollReveal } from "@/components/scroll-reveal";
+import { HexGlow } from "@/components/hex-glow";
 
 const anton = Anton({
   variable: "--font-anton",
@@ -22,6 +23,11 @@ export const metadata: Metadata = {
   description: "One Tribe Bologna Ultimate Frisbee: squadre, corsi e comunità sportiva.",
 };
 
+export const viewport: Viewport = {
+  themeColor: "#0d1410",
+  viewportFit: "cover",
+}
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -34,6 +40,7 @@ export default function RootLayout({
       >
         <ThemeProvider>
           <div className="noise-overlay" />
+          <HexGlow />
           <SmoothScroll>{children}</SmoothScroll>
           <ScrollReveal />
         </ThemeProvider>

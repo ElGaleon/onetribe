@@ -8,6 +8,7 @@ import { ArrowLeft, ArrowRight } from "lucide-react"
 import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
 import { SiteFooter } from "@/components/site-footer"
 import { PageHeader } from "@/components/page-header"
+import { thumb } from "@/lib/utils"
 import { getPlayerPhoto, type TeamData } from "../teams-data"
 
 
@@ -31,7 +32,7 @@ const PlayerPhoto = ({ name }: { name: string }) => {
 
   return (
     <Image
-      src={getPlayerPhoto(name)}
+      src={thumb(getPlayerPhoto(name))}
       alt={name}
       fill
       sizes="(min-width: 1024px) 14rem, (min-width: 640px) 33vw, 50vw"
@@ -91,14 +92,14 @@ export function TeamDetailClient({ team, heroImage }: { team: TeamData; heroImag
             </div>
 
             <Link
-              href="/contatti"
+              href="/prova"
               className="group flex items-center justify-between gap-4 rounded-sm bg-brand-red p-5 text-white transition-colors duration-200 hover:bg-brand-red/85 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/80"
             >
               <span>
                 <span className="block font-display text-2xl uppercase italic leading-none tracking-tight">
                   Gioca con noi
                 </span>
-                <span className="mt-1 block text-sm text-white/80">Scrivici per informazioni.</span>
+                <span className="mt-1 block text-sm text-white/80">Vieni a provare un allenamento gratis.</span>
               </span>
               <ArrowRight className="h-5 w-5 shrink-0 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
             </Link>

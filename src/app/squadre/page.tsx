@@ -7,6 +7,7 @@ import Image from "next/image"
 import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
 import { PageHeader } from "@/components/page-header"
 import { SiteFooter } from "@/components/site-footer"
+import { thumb } from "@/lib/utils"
 import { getTeamPhoto, orderedTeams, type TeamData } from "./teams-data"
 
 
@@ -16,7 +17,7 @@ const TeamCardImage = ({ team }: { team: TeamData }) => {
   return (
     <div className="relative aspect-[16/11] overflow-hidden bg-[#202847]">
       <Image
-        src={hasTeamPhoto ? getTeamPhoto(team.name) : team.image}
+        src={thumb(hasTeamPhoto ? getTeamPhoto(team.name) : team.image)}
         alt={`Squadra ${team.name}`}
         fill
         sizes="(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw"
@@ -38,8 +39,8 @@ export default function Squadre() {
       <PageHeader
         title="Squadre"
         description="Da chi ha undici anni e prende il disco in mano per la prima volta a chi punta al titolo. Maschile, femminile o mixed, in One Tribe trovi la squadra giusta per giocare, imparare e crescere insieme."
-        image="/images/teams/open.jpg"
-        imageAlt="Squadra Open One Tribe"
+        image="/images/squadre-copertina.jpg"
+        imageAlt="Huddle di una squadra One Tribe prima della partita"
       />
 
       <main className="mx-auto max-w-7xl px-4 py-16 md:px-8 md:py-24">

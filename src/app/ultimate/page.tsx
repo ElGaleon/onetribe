@@ -1,11 +1,11 @@
 "use client"
 
-import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ChevronDown } from "lucide-react"
 
 import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
 import { PageHeader } from "@/components/page-header"
 import { SiteFooter } from "@/components/site-footer"
+import { TryCta } from "@/components/try-cta"
 
 
 const rules = [
@@ -24,6 +24,29 @@ const rules = [
   {
     title: "Sette contro sette",
     body: "All'aperto si gioca con sette atleti per squadra. Indoor e beach usano formati ridotti.",
+  },
+]
+
+const faqs = [
+  {
+    q: "Devo saper già giocare?",
+    a: "No. Il club ha corsi di avviamento e squadre per ogni fascia d'età: si parte dalle basi.",
+  },
+  {
+    q: "Chi può giocare?",
+    a: "Ci sono squadre Open, Women, Mixed e Master, più il settore giovanile con U20, U17 e U15.",
+  },
+  {
+    q: "Come funziona senza arbitro?",
+    a: "Sono i giocatori a chiamare falli e infrazioni e a risolverli parlando tra loro: è lo Spirit of the Game.",
+  },
+  {
+    q: "Dove e quando ci si allena?",
+    a: "Sedi e orari sono nella pagina di ogni squadra.",
+  },
+  {
+    q: "Come provo?",
+    a: "Compila il modulo \"Vieni a provare\": scegli la squadra e ti scriviamo noi.",
   },
 ]
 
@@ -68,7 +91,7 @@ export default function UltimatePage() {
           </div>
         </section>
 
-        <section className="border-y border-white/[0.08] bg-[#192039] px-4 py-20 md:px-8 md:py-28">
+        <section className="hex-surface border-y border-white/[0.08] bg-[#192039] px-4 py-20 md:px-8 md:py-28">
           <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 lg:grid-cols-12 lg:items-start">
             <div className="lg:col-span-4">
               <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-7xl">
@@ -93,23 +116,24 @@ export default function UltimatePage() {
           </div>
         </section>
 
-        <section className="mx-auto flex max-w-7xl flex-col gap-6 px-4 py-16 md:px-8 lg:flex-row lg:items-center lg:justify-between">
-          <div>
-            <h2 className="font-display text-4xl uppercase italic leading-none tracking-tight text-white md:text-5xl">
-              Vuoi provarlo?
-            </h2>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground">
-              Scrivici: ti diciamo quando sono gli allenamenti.
-            </p>
+        <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 py-20 md:px-8 lg:grid-cols-12 lg:py-28">
+          <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl lg:col-span-4">
+            Domande <span className="text-brand-blue">frequenti</span>
+          </h2>
+          <div className="divide-y divide-white/[0.08] border-y border-white/[0.08] lg:col-span-8">
+            {faqs.map((faq) => (
+              <details key={faq.q} className="group py-5">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/80 [&::-webkit-details-marker]:hidden">
+                  {faq.q}
+                  <ChevronDown aria-hidden className="h-5 w-5 shrink-0 text-brand-blue transition-transform duration-200 group-open:rotate-180" />
+                </summary>
+                <p className="mt-3 max-w-2xl text-base leading-relaxed text-white/65">{faq.a}</p>
+              </details>
+            ))}
           </div>
-          <Link
-            href="/contatti#form"
-            className="group inline-flex w-max items-center gap-2 rounded-sm bg-brand-red px-6 py-3 font-display text-xl italic uppercase tracking-wide text-white transition-colors duration-200 hover:bg-[#B23347] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-blue/80"
-          >
-            Entra nel club
-            <ArrowRight className="h-5 w-5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden />
-          </Link>
         </section>
+
+        <TryCta />
       </main>
       <SiteFooter />
     </div>

@@ -134,7 +134,7 @@ export default function Scuole() {
       </section>
 
       {/* Tornei e scuole */}
-      <section className="border-y border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-24">
+      <section className="hex-surface border-y border-white/[0.08] bg-[#192039] px-4 py-16 md:px-8 md:py-24">
         <div className="mx-auto grid max-w-7xl grid-cols-1 gap-16 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <h2 className="font-display text-5xl uppercase italic leading-none tracking-tight text-white md:text-6xl">Tornei scolastici</h2>

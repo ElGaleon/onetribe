@@ -3,13 +3,10 @@ import { FileText, Mail, MapPin } from "lucide-react"
 
 import OneTribeLogo from "@/app/svg/one-tribe-logo"
 
-const sections = [
-  { href: "/squadre", label: "Squadre" },
-  { href: "/ultimate", label: "Ultimate" },
-  { href: "/scuole", label: "Scuole" },
-  { href: "/news", label: "News" },
-  { href: "/contatti", label: "Contatti" },
-]
+import { contactLink, ctaLink, navGroups } from "@/components/nav-data"
+
+// Un link per gruppo (alla sua prima pagina): le sottovoci sono nel menu
+const sections = [...navGroups.map((group) => ({ href: group.items[0].href, label: group.label })), ctaLink, contactLink]
 
 const headingClass =
   "font-display text-xl uppercase italic tracking-wide text-white"
@@ -17,7 +14,7 @@ const linkClass = "inline-flex min-h-11 items-center duration-200 hover:text-bra
 
 export function SiteFooter() {
   return (
-    <footer className="relative border-t border-white/5 bg-[#192039] px-4 pb-8 pt-16 md:px-8">
+    <footer className="hex-surface relative border-t border-white/5 bg-[#192039] px-4 pb-8 pt-16 md:px-8">
       <div className="mx-auto max-w-7xl">
         <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
           <div className="space-y-5 md:col-span-4">

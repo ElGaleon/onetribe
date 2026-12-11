@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gradient-text",
+        "value": "*",
+        "files": [
+          "src/app/globals.css"
+        ],
+        "createdAt": "2026-12-11T16:33:56.908Z",
+        "reason": "Claude: .fill-word uses background-clip:text with two flat colors (white + brand red) for a hover fill wipe, not a decorative gradient; hover effect requested by user"
+      }
+    ]
+  }
+}

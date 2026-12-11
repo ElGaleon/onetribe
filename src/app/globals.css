@@ -98,6 +98,31 @@
   background: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
+/* Esagoni a linea singola, solo sulle superfici piatte (mai su foto/video): classe .hex-surface.
+   Sempre appena visibili, più vivi vicino al mouse (--mx/--my da <HexGlow />). */
+.hex-surface {
+  --hex: url("data:image/svg+xml,%3Csvg width='55.43' height='96' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 16L27.71 0L55.43 16M0 48L27.71 64L55.43 48M0 16V48M55.43 16V48M27.71 64V96' fill='none' stroke='%238DB3E5' stroke-width='1'/%3E%3C/svg%3E") 0 0 / 55.43px 96px;
+  position: relative;
+  isolation: isolate;
+}
+.hex-surface::before,
+.hex-surface::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--hex);
+}
+.hex-surface::before { opacity: 0.035; }
+.hex-surface::after {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  -webkit-mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 100%);
+  mask-image: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), #000, transparent 100%);
+}
+.hex-surface:hover::after { opacity: 0.3; }
+
 /* Hollow Text Outlines */
 .text-outline {
   -webkit-text-stroke: 1px rgba(246, 247, 251, 0.085);
@@ -186,5 +211,34 @@
   transition: transform 0.6s var(--ease-out);
   pointer-events: none;
 }
+/* Riflesso che segue il cursore dentro la card (--mx/--my da <HexGlow />) */
+.card-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(141, 179, 229, 0.18), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-out);
+  pointer-events: none;
+}
+.card-fill:hover::before { opacity: 1; }
 .card-fill:hover::after,
 .card-fill:focus-visible::after { transform: translateY(0); }
+
+/* Hover: parola si riempie di rosso brand, da sinistra */
+.fill-word {
+  background:
+    linear-gradient(var(--color-brand-red), var(--color-brand-red)) 0 0 / 0% 100% no-repeat,
+    linear-gradient(#fff, #fff) 0 0 / 100% 100% no-repeat;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: background-size 0.4s var(--ease-out, ease-out);
+}
+@media (hover: hover) {
+  .fill-word:hover { background-size: 100% 100%, 100% 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fill-word { transition: none; }
+}
