@@ -154,7 +154,7 @@ export default function Home() {
 
             <div className="mt-7 w-[300px] max-w-[92vw] text-center sm:w-[520px] md:w-[720px]">
               <p style={{ "--d": "350ms" } as React.CSSProperties} className="hero-title font-display text-3xl uppercase italic leading-[1.08] text-white sm:text-4xl md:text-5xl">
-                Libertà. Lealtà. Inclusione.
+                <span className="fill-word">Libertà.</span> <span className="fill-word">Lealtà.</span> <span className="fill-word">Inclusione.</span>
               </p>
               <p style={{ "--d": "550ms" } as React.CSSProperties} className="hero-in mx-auto mt-3 max-w-2xl font-sans text-sm font-medium leading-relaxed text-[#E3E8F4] md:text-base">
                 Ultimate Frisbee a Bologna. Oltre 200 atleti, dalle scuole alla prima squadra.
