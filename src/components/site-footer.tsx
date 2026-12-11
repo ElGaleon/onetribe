@@ -3,13 +3,9 @@ import { FileText, Mail, MapPin } from "lucide-react"
 
 import OneTribeLogo from "@/app/svg/one-tribe-logo"
 
-const sections = [
-  { href: "/squadre", label: "Squadre" },
-  { href: "/ultimate", label: "Ultimate" },
-  { href: "/scuole", label: "Scuole" },
-  { href: "/news", label: "News" },
-  { href: "/contatti", label: "Contatti" },
-]
+import { contactLink, ctaLink, navGroups } from "@/components/nav-data"
+
+const sections = [...navGroups.flatMap((group) => group.items), ctaLink, contactLink]
 
 const headingClass =
   "font-display text-xl uppercase italic tracking-wide text-white"
