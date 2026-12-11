@@ -93,6 +93,7 @@ const HeroVideoBackdrop = () => {
             muted
             playsInline
             preload="metadata"
+            poster={activeReel.id === 1 ? "/videos/hero-poster.webp" : undefined}
             onTimeUpdate={(event) => handleVideoTimeUpdate(event, activeReel.id)}
             onEnded={() => playNextReel(activeReel.id)}
             className="absolute inset-0 h-full w-full object-cover"
