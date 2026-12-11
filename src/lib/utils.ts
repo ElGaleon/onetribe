@@ -7,4 +7,4 @@ export function cn(...inputs: ClassValue[]) {
 
 // Miniatura generata da scripts/make-thumbs.sh; src esterni o già webp restano invariati.
 export const thumb = (src: string) =>
-  src.startsWith("/images/") ? src.replace(/\.(jpg|png)$/, "-thumb.webp") : src
+  src.startsWith("/images/") ? src.replace(/\.jpg$/, "-thumb.webp") : src

@@ -84,15 +84,15 @@ const highlightNarrative = (text: string) => {
 
 const sectionMedia: Record<string, { src: string; alt: string }> = {
   "Under 20 - il risultato è attesissimo": {
-    src: "/images/news/one-tribe-u20-scudetto.png",
+    src: "/images/news/one-tribe-u20-scudetto.jpg",
     alt: "One Tribe Under 20 con le medaglie",
   },
   "Under 17 - il dominio assoluto": {
-    src: "/images/news/one-tribe-u17-scudetto.png",
+    src: "/images/news/one-tribe-u17-scudetto.jpg",
     alt: "One Tribe Under 17 con le medaglie",
   },
   "Under 15 - una finale da spettacolo": {
-    src: "/images/news/one-tribe-u15-scudetto.png",
+    src: "/images/news/one-tribe-u15-scudetto.jpg",
     alt: "One Tribe Under 15 con le medaglie",
   },
 }

@@ -102,7 +102,7 @@ Campionato giocato a pieni voti per gli U15 Red, che hanno mantenuto il primato 
 Siamo orgogliosi di ogni giocatore e dei membri dello staff che hanno contribuito a rendere questa stagione così speciale. Oggi non festeggiamo soltanto la conferma che l'impegno in campo può portare a emozioni incredibili, ma celebriamo anche il percorso che la società sta portando avanti con i più giovani. Grazie ragazzi per aver fatto la storia!
 
 Instagram: https://www.instagram.com/p/DZnZCNYDdEU/?igsh=MWhhMzdja2tvMnp0cw==`,
-    image: "/images/news/one-tribe-tetto-italia.png",
+    image: "/images/news/one-tribe-tetto-italia.jpg",
     tags: ["Giovanili", "Scudetto", "U15", "U17", "U20"]
   },
 ]
