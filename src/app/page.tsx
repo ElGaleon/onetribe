@@ -11,6 +11,7 @@ import { SiteFooter } from "@/components/site-footer"
 import OneTribeLogo from "@/app/svg/one-tribe-logo"
 import OneTribeText from "@/app/svg/one-tribe-text"
 import { CountUp } from "@/components/count-up"
+import { sponsors } from "@/app/sostienici/sponsors-data"
 import { defaultArticles } from "./news/articles-data"
 
 const heroReels = [
@@ -117,19 +118,6 @@ const HeroVideoBackdrop = () => {
 
 export default function Home() {
   const articles = defaultArticles
-
-  const sponsors = [
-    { name: "Lavoro più", url: "/images/sponsors/lavoropiu.webp" },
-    { name: "NaturaSi", url: "/images/sponsors/naturasi.webp" },
-    { name: "Mielizia", url: "/images/sponsors/mielizia.webp" },
-    { name: "3Cime", url: "/images/sponsors/3cime.webp" },
-    { name: "BDC28", url: "/images/sponsors/bdc28.webp" },
-    { name: "CSI", url: "/images/sponsors/csi.webp" },
-    { name: "Meridiana Medical", url: "/images/sponsors/meridiana-medical.webp" },
-    { name: "Creatiwe", url: "/images/sponsors/creatiwe.webp" },
-    { name: "Espresso", url: "/images/sponsors/espresso.webp" },
-    { name: "Hanky & Panky - Parrucchieri", url: "/images/sponsors/hanky.webp" },
-  ]
 
   return (
     <div className="min-h-screen bg-brand-navy text-foreground font-sans overflow-x-hidden selection:bg-brand-red selection:text-white">
@@ -266,9 +254,17 @@ export default function Home() {
 
       <section id="sponsor" className="bg-brand-red px-4 py-20 md:px-8 md:py-24">
         <div className="mx-auto max-w-7xl">
-          <h2 className="mb-10 font-display text-4xl uppercase italic leading-none text-brand-navy md:text-5xl">
-            Sponsor
-          </h2>
+          <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <h2 className="font-display text-4xl uppercase italic leading-none text-brand-navy md:text-5xl">
+              Sponsor
+            </h2>
+            <Link
+              href="/sostienici"
+              className="inline-flex min-h-11 w-max items-center border-b border-brand-navy/40 text-xs font-semibold uppercase tracking-[0.14em] text-brand-navy transition-colors hover:border-brand-navy focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy"
+            >
+              Sostienici
+            </Link>
+          </div>
           <div className="grid grid-cols-2 items-center gap-x-6 gap-y-4 sm:grid-cols-3 md:grid-cols-5">
             {sponsors.map((sponsor) => (
               <Image

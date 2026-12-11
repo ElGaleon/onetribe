@@ -1,8 +1,8 @@
 import type { Metadata } from "next"
 
 export const metadata: Metadata = {
-  title: "Summer Camp",
-  description: "Il Summer Camp di One Tribe: Ultimate Frisbee e sport per ragazzi dagli 8 ai 16 anni, a Bologna.",
+  title: "Settore giovanile",
+  description: "Il percorso giovanile di One Tribe: dalle scuole alle squadre U15, U17 e U20, fino alla prima squadra.",
 }
 
 export default function Layout({ children }: { children: React.ReactNode }) {

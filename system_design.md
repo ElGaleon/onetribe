@@ -39,7 +39,7 @@ src/
     contatti/             form via mailto
     privacy-policy/       privacy e cookie
     safeguarding-policy/  safeguarding
-    _soci/, _summer-camp/ pagine sospese (vedi §3)
+    club/, prova/, calendario/, galleria/, giovani/, camp/, sostienici/ (+ materiale/)
     svg/                  logo e wordmark come componenti
   components/
     ui/shadcn-io/navbar-01/   navbar (fissa, menu mobile sotto 1060px)
@@ -64,6 +64,9 @@ Ogni rotta ha un `layout.tsx` minimale che esporta solo i `metadata` (titolo con
 | `/club/risultati` | Risultati e palmarès, ricavati da `palmares` in `teams-data.ts` |
 | `/calendario` | Prossimi eventi e passati da `calendario/events-data.ts`, allenamenti settimanali dalle squadre, filtro per squadra |
 | `/galleria` | Foto (lightbox) e video (caricati al click) |
+| `/giovani` | Settore giovanile: squadre U15/U17/U20 e percorso scuole → prime squadre |
+| `/camp` | Summer Camp (settimane, prezzi, iscrizione via Golee) |
+| `/sostienici`, `/sostienici/materiale` | Sponsor e partner, diventa sponsor, 5×1000 e donazioni; divise e dischi |
 | `/prova` | Modulo "Prova gratis" (squadra, nome, e-mail) via `mailto:` |
 | `/squadre` | Griglia delle 7 squadre |
 | `/squadre/[team]` | `open`, `women`, `mixed`, `master`, `u20`, `u17`, `u15`: sede, orari, staff, roster, palmarès |
@@ -73,9 +76,9 @@ Ogni rotta ha un `layout.tsx` minimale che esporta solo i `metadata` (titolo con
 | `/contatti` | Recapiti e form `mailto:` |
 | `/privacy-policy`, `/safeguarding-policy` | Pagine legali, linkate dal footer |
 
-Le cartelle `_soci` e `_summer-camp` iniziano con `_`: sono **private folder** di Next.js, quindi **non generano rotte** e non compaiono nella navbar. Sono codice sospeso, da riattivare (togliendo il `_`) o da eliminare.
+Il footer ripete le sezioni (un link per gruppo). `/sostienici` contiene sponsor (`sponsors-data.ts`, usato anche dalla home), diventa sponsor, 5×1000 e donazioni; `/sostienici/materiale` mostra divise e dischi. `/camp` è il Summer Camp, `/giovani` il percorso U15-U20.
 
-Navbar: gruppi a tendina (Il Club, Gioca con noi, Scuole e Giovani, News ed Eventi: Notizie, Calendario, Galleria), pulsante "Prova gratis" e Contatti piccolo a destra. Voci e gruppi stanno in `src/components/nav-data.ts`, usato anche dal footer; una voce si aggiunge solo quando la sua pagina esiste. Su mobile i gruppi sono fisarmoniche (`<details>`). Il footer elenca tutte le voci e aggiunge i link legali.
+Navbar: gruppi a tendina (Il Club, Gioca con noi, Scuole e Giovani, News ed Eventi: Notizie, Calendario, Galleria; Sostienici), pulsante "Prova gratis" e Contatti piccolo a destra. Voci e gruppi stanno in `src/components/nav-data.ts`, usato anche dal footer; una voce si aggiunge solo quando la sua pagina esiste. Su mobile i gruppi sono fisarmoniche (`<details>`). Il footer aggiunge i link legali.
 
 ---
 

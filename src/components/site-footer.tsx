@@ -5,7 +5,8 @@ import OneTribeLogo from "@/app/svg/one-tribe-logo"
 
 import { contactLink, ctaLink, navGroups } from "@/components/nav-data"
 
-const sections = [...navGroups.flatMap((group) => group.items), ctaLink, contactLink]
+// Un link per gruppo (alla sua prima pagina): le sottovoci sono nel menu
+const sections = [...navGroups.map((group) => ({ href: group.items[0].href, label: group.label })), ctaLink, contactLink]
 
 const headingClass =
   "font-display text-xl uppercase italic tracking-wide text-white"

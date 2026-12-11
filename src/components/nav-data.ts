@@ -10,7 +10,7 @@ export interface NavGroup {
   items: NavItem[]
 }
 
-// Una voce entra qui solo quando la sua pagina esiste (Sostienici, Giovani... nelle prossime fasi)
+// Una voce entra qui solo quando la sua pagina esiste
 export const navGroups: NavGroup[] = [
   {
     label: "Il Club",
@@ -28,7 +28,11 @@ export const navGroups: NavGroup[] = [
   },
   {
     label: "Scuole e Giovani",
-    items: [{ href: "/scuole", label: "Progetti per le scuole" }],
+    items: [
+      { href: "/scuole", label: "Progetti per le scuole" },
+      { href: "/giovani", label: "Settore giovanile" },
+      { href: "/camp", label: "Camp estivi" },
+    ],
   },
   {
     label: "News ed Eventi",
@@ -38,6 +42,15 @@ export const navGroups: NavGroup[] = [
       { href: "/galleria", label: "Galleria" },
     ],
   },
+  {
+    label: "Sostienici",
+    items: [
+      { href: "/sostienici", label: "Sponsor e partner", exact: true },
+      { href: "/sostienici#diventa-sponsor", label: "Diventa sponsor", exact: true },
+      { href: "/sostienici/materiale", label: "Divise e dischi" },
+      { href: "/sostienici#donazioni", label: "5×1000 e donazioni", exact: true },
+    ],
+  },
 ]
 
 export const ctaLink: NavItem = { href: "/prova", label: "Prova gratis" }
@@ -45,5 +58,6 @@ export const contactLink: NavItem = { href: "/contatti", label: "Contatti" }
 
 export function isItemActive(pathname: string, { href, exact }: NavItem) {
   const path = pathname.replace(/\/$/, "") || "/"
-  return path === href || (!exact && path.startsWith(href + "/"))
+  const target = href.split("#")[0]
+  return path === target || (!exact && path.startsWith(target + "/"))
 }

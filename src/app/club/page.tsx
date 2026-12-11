@@ -1,3 +1,4 @@
+import type { Metadata } from "next"
 import Link from "next/link"
 
 import { Navbar01 } from "@/components/ui/shadcn-io/navbar-01"
@@ -20,6 +21,11 @@ const boardMembers = [
   { name: "Elena Rossi", role: "Consigliere" },
   { name: "Luca Bianchi", role: "Consigliere" },
 ]
+
+export const metadata: Metadata = {
+  title: "Il Club",
+  description: "Storia, valori e consiglio direttivo di One Tribe Bologna, società BUG ASD.",
+}
 
 export default function ClubPage() {
   return (
